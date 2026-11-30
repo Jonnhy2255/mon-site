@@ -19,9 +19,9 @@
 window.STARKY={SUPABASE_URL:'https://gjedxnrekexcraulupkw.supabase.co',SUPABASE_KEY:'sb_publishable_yzKdWhyu-XkR6HKCdVKf8A_11gwGoSj',BRIDGE:'https://starky.billionsjonnhy.workers.dev'};
 </script>
 <style>
-:root{--page:#E8EFEA;--ink:#10231A;--muted:#4A5D53;--line:#D5E0DA;--green:#0F6B3A;--deep:#0B4D2B;--soft:#E6F3EB;--yellow:#F5B82E;--lime:#7ED957;--err:#B3261E}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0A140F}}
-:root[data-theme="dark"]{--page:#0A140F}
+:root{--page:#E8EFEA;--ink:#10231A;--muted:#4A5D53;--line:#D5E0DA;--green:#0F6B3A;--deep:#0B4D2B;--soft:#E6F3EB;--yellow:#F5B82E;--lime:#7ED957;--err:#B3261E;--surface:#fff;--dashbg:#F3F7F4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0A140F;--ink:#E8EFEA;--muted:#A7B8AE;--line:#233229;--soft:#163222;--surface:#12201A;--dashbg:#0F1A14}}
+:root[data-theme="dark"]{--page:#0A140F;--ink:#E8EFEA;--muted:#A7B8AE;--line:#233229;--soft:#163222;--surface:#12201A;--dashbg:#0F1A14}
 *,*::before,*::after{box-sizing:border-box}
 html,body,*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -31,9 +31,9 @@ body{margin:0;background:var(--page);font-family:'Plus Jakarta Sans',system-ui,s
 [hidden]{display:none!important}
 html{background:var(--page)}
 @media (max-width:479px){
-html{background:#fff}
+html{background:var(--surface)}
 html:has(body[data-screen="home"]){background:#7ED957}
-html:has(body[data-screen="dashboard"]){background:#F3F7F4}
+html:has(body[data-screen="dashboard"]){background:var(--dashbg)}
 }
 
 button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -84,8 +84,8 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .wave{position:absolute;left:0;bottom:0;width:100%;height:120px}
 .cta{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;padding-top:32px}
 
-.page{background:#fff}
-.bar{position:sticky;top:0;z-index:10;background:#fff;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 12px;border-bottom:1px solid var(--line)}
+.page{background:var(--surface)}
+.bar{position:sticky;top:0;z-index:10;background:var(--surface);display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 12px;border-bottom:1px solid var(--line)}
 .bar h1{flex:1;margin:0;font-size:19px;font-weight:800}
 .bar .rbtn{height:34px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:700}
 .pbody{padding:20px 24px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;flex:1}
@@ -121,12 +121,15 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.dash{background:#F3F7F4}
+.dash{background:var(--dashbg)}
 .dh{background:linear-gradient(180deg,#0B4D2B,#0F6B3A);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 28px;border-radius:0 0 28px 28px;display:flex;align-items:center;gap:12px;transition:background .3s}
 .dh.wallet{background:linear-gradient(180deg,#0B4D2B,#138A47)}
 .dh.services{background:linear-gradient(180deg,#0B4D2B,#0F6B3A)}
 .dh.settings{background:linear-gradient(180deg,#0B4D2B,#0F6B3A)}
-.av{width:48px;height:48px;border-radius:50%;background:var(--yellow);color:#0B3D22;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.av{width:48px;height:48px;border-radius:50%;background:var(--yellow);color:#0B3D22;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none;border:0;cursor:pointer;padding:0;transition:transform .15s}
+.av:hover{transform:scale(1.06)}
+.av:active{transform:scale(.94)}
+.av:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .who{flex:1;min-width:0}
 .who b{display:block;font-size:17px}
 .who small{font-size:13px;color:#E3F3E9}
@@ -134,11 +137,11 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .chip.bell:hover:not(:disabled){background:rgba(255,255,255,.26)}
 .dot{position:absolute;top:9px;right:10px;width:11px;height:11px;border-radius:50%;background:var(--yellow);border:2px solid #0F6B3A}
 .dbody{padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
-.empty{background:#fff;border-radius:20px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;box-shadow:0 4px 16px rgba(16,35,26,.06);animation:rise .5s .2s both}
+.empty{background:var(--surface);border-radius:20px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;box-shadow:0 4px 16px rgba(16,35,26,.06);animation:rise .5s .2s both}
 .empty .ic{width:72px;height:72px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
 .empty h2{margin:0;font-size:18px}
 .empty p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--muted)}
-.tabs{position:sticky;bottom:0;margin-top:auto;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(10px + env(safe-area-inset-bottom,0px))}
+.tabs{position:sticky;bottom:0;margin-top:auto;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(10px + env(safe-area-inset-bottom,0px))}
 .tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#5F6F66;padding:4px 0;min-height:48px}
 .tab.on{color:var(--green)}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#10231A;color:#fff;font-size:13px;line-height:1.4;padding:12px 16px;border-radius:14px;max-width:min(360px,calc(100vw - 32px));text-align:center;opacity:0;pointer-events:none;transition:all .3s;z-index:30}
@@ -148,20 +151,21 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .bal{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;width:100%;border:0;border-radius:22px;padding:20px;font-family:inherit;background:linear-gradient(135deg,#0B4D2B,#138A47);color:#fff;box-shadow:0 8px 24px rgba(15,107,58,.25)}
 .bal span{font-size:13px;color:#E3F3E9}.bal .amt{font-size:32px;font-weight:800;letter-spacing:-.5px}.bal small{font-size:12.5px;color:var(--lime);font-weight:700}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts .btn:disabled{background:#DCE5E0;color:#5B6B63;box-shadow:none;cursor:not-allowed;opacity:.7}
 .h2{margin:6px 2px 0;font-size:16px}
 .txl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.tx{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;transition:border-color .2s}
+.tx{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;transition:border-color .2s}
 .tx:hover,.tx:focus-visible{border-color:var(--green);outline:0}
 .tic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .tic.in{background:var(--soft);color:var(--green)}.tic.out{background:#FFF1D0;color:#7A4B00}
 .tt{flex:1;min-width:0}.tt b{display:block;font-size:14px}.tt small{font-size:12px;color:var(--muted)}
 .ta{font-weight:800;font-size:14px;white-space:nowrap}.ta.bad{color:var(--muted);text-decoration:line-through}
-.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;line-height:1.5;color:var(--muted)}.info b{display:block;color:var(--ink);font-size:14px}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;line-height:1.5;color:var(--muted)}.info b{display:block;color:var(--ink);font-size:14px}
 .note{margin:6px 2px 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
-.card2{background:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 16px rgba(16,35,26,.06)}
+.card2{background:var(--surface);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 16px rgba(16,35,26,.06)}
 .card2 .btn{margin-top:4px}
 .sheet{position:fixed;inset:0;background:rgba(16,35,26,.5);display:flex;align-items:flex-end;justify-content:center;z-index:40}
-.sb{width:100%;max-width:430px;background:#fff;border-radius:24px 24px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px));max-height:90dvh;overflow:auto;animation:rise .3s both}
+.sb{width:100%;max-width:430px;background:var(--surface);border-radius:24px 24px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px));max-height:90dvh;overflow:auto;animation:rise .3s both}
 .sb h2{margin:0 0 14px;font-size:18px}.sb .btn{margin-top:14px}.sb .fields{margin-bottom:4px}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px}dt{color:var(--muted)}dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
 select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;background:none;color:var(--ink);width:100%}
@@ -169,9 +173,16 @@ select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;backgroun
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rbtn{height:34px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:700}
 .settings-intro{padding:2px 2px 0}.settings-eyebrow{margin:0 0 5px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.settings-intro h2{margin:0;font-size:23px;letter-spacing:-.5px}.settings-intro p:last-child{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
-.settings-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 16px rgba(16,35,26,.06)}.settings-block-title{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16px;font-weight:800}.settings-block-title svg{color:var(--green)}.settings-block-copy{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.45}
-.settings-menu{padding:6px 18px}.settings-menu .settings-block-title{margin-top:12px}.settings-menu .settings-block-copy{margin-bottom:8px}.settings-row{width:100%;display:flex;align-items:center;gap:11px;padding:13px 0;border:0;background:none;color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}.settings-row+.settings-row{border-top:1px solid var(--line)}.settings-row:hover .settings-row-icon{background:var(--soft);color:var(--green);border-color:#B9D9C6}.settings-row:focus-visible{outline:3px solid var(--lime);outline-offset:-2px;border-radius:10px}.settings-row-icon{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:10px;background:#F7FAF8;color:#708077;display:flex;align-items:center;justify-content:center;transition:background-color .2s,color .2s,border-color .2s}.settings-row-copy{flex:1;min-width:0}.settings-row-copy b{display:block;font-size:14px}.settings-row-copy small{display:block;margin-top:2px;color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.settings-chevron{width:18px;height:18px;flex:none;color:#82938A}
-.services-hero{background:linear-gradient(135deg,#0B4D2B,#138A47);border-radius:22px;padding:20px;color:#fff;box-shadow:0 8px 24px rgba(15,107,58,.22)}.services-hero p{margin:0;color:#E3F3E9;font-size:13px;line-height:1.45}.services-hero p:first-child{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.services-hero h2{margin:6px 0 7px;font-size:23px;letter-spacing:-.5px}.services-list{display:flex;flex-direction:column;gap:10px}.service-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px;box-shadow:0 3px 12px rgba(16,35,26,.04)}.service-icon{width:44px;height:44px;flex:none;border-radius:14px;background:var(--soft);color:var(--green);display:flex;align-items:center;justify-content:center}.service-copy{flex:1;min-width:0}.service-copy b{display:block;font-size:14px}.service-copy small{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.4}.service-state{flex:none;border-radius:999px;background:#E6F3EB;color:var(--green);padding:5px 8px;font-size:11px;font-weight:800}.service-card.pending{background:#FAFCFA}.service-card.pending .service-icon{background:#F3F5F4;color:#708077}.service-card.pending .service-state{background:#F0F2F1;color:#708077}
+.settings-block{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 16px rgba(16,35,26,.06)}.settings-block-title{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16px;font-weight:800}.settings-block-title svg{color:var(--green)}.settings-block-copy{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.settings-menu{padding:6px 18px}.settings-menu .settings-block-title{margin-top:12px}.settings-menu .settings-block-copy{margin-bottom:8px}.settings-row{width:100%;display:flex;align-items:center;gap:11px;padding:13px 0;border:0;background:none;color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}.settings-row+.settings-row{border-top:1px solid var(--line)}.settings-row:hover .settings-row-icon{background:var(--soft);color:var(--green);border-color:#B9D9C6}.settings-row:focus-visible{outline:3px solid var(--lime);outline-offset:-2px;border-radius:10px}.settings-row-icon{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:#708077;display:flex;align-items:center;justify-content:center;transition:background-color .2s,color .2s,border-color .2s}.settings-row-copy{flex:1;min-width:0}.settings-row-copy b{display:block;font-size:14px}.settings-row-copy small{display:block;margin-top:2px;color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.settings-chevron{width:18px;height:18px;flex:none;color:#82938A}
+/* thème */
+.theme-row{display:flex;gap:10px;margin-top:6px}
+.theme-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.theme-opt:hover{border-color:#B9D9C6}
+.theme-opt.on{border-color:var(--green);background:var(--soft);color:var(--green)}
+.theme-opt svg{width:22px;height:22px}
+.theme-opt:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.services-hero{background:linear-gradient(135deg,#0B4D2B,#138A47);border-radius:22px;padding:20px;color:#fff;box-shadow:0 8px 24px rgba(15,107,58,.22)}.services-hero p{margin:0;color:#E3F3E9;font-size:13px;line-height:1.45}.services-hero p:first-child{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.services-hero h2{margin:6px 0 7px;font-size:23px;letter-spacing:-.5px}.services-list{display:flex;flex-direction:column;gap:10px}.service-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px;box-shadow:0 3px 12px rgba(16,35,26,.04)}.service-icon{width:44px;height:44px;flex:none;border-radius:14px;background:var(--soft);color:var(--green);display:flex;align-items:center;justify-content:center}.service-copy{flex:1;min-width:0}.service-copy b{display:block;font-size:14px}.service-copy small{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.4}.service-state{flex:none;border-radius:999px;background:#E6F3EB;color:var(--green);padding:5px 8px;font-size:11px;font-weight:800}.service-card.pending{background:var(--soft)}.service-card.pending .service-icon{background:var(--line);color:#708077}.service-card.pending .service-state{background:var(--line);color:#708077}
 .fi textarea{border:0;outline:0;padding:0;font:600 15px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:none;width:100%;resize:none}
 .btn.danger:not(:disabled){background:var(--err);color:#fff;box-shadow:none}
 .vs{width:84px;height:84px;margin:6px auto 14px;position:relative}
@@ -188,8 +199,8 @@ select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;backgroun
 
 .forgot{align-self:flex-end;margin:10px 4px 0;background:none;border:0;color:var(--green);font-weight:700;font-size:13px;padding:8px 4px}
 .nlist{list-style:none;margin:0;padding:8px 20px 28px;display:flex;flex-direction:column;gap:10px}
-.nitem{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff;animation:rise .4s both}
-.nitem.unread{background:#F1F8F4;border-color:#B9D9C6}
+.nitem{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);animation:rise .4s both}
+.nitem.unread{background:var(--soft);border-color:#B9D9C6}
 .nic{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
 .nic.amber{background:#FFF1D0;color:#7A4B00}.nic.greenc{background:var(--soft);color:var(--green)}
 .nt{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.45;color:var(--muted)}
@@ -203,6 +214,8 @@ select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;backgroun
 html,body{min-height:100vh;min-height:100lvh}
 .screen{min-height:100vh;min-height:100lvh}
 }
+/* bouton déconnexion tout en bas */
+.settings-signout{margin-top:auto!important}
 </style>
 </head>
 <body data-screen="home">
@@ -254,7 +267,7 @@ html,body{min-height:100vh;min-height:100lvh}
 <!-- ===== TABLEAU DE BORD ===== -->
 <main class="screen dash" id="dashboard" hidden>
   <header class="dh" id="dashHeader">
-    <span class="av" id="avatar">K</span>
+    <button class="av" id="avatarBtn" aria-label="Ouvrir mon profil"><span id="avatar">K</span></button>
     <div class="who"><b id="hello">Bonjour !</b><small id="dashSub">Bienvenue sur STARKY-ECO.</small></div>
     <button class="chip bell" id="bell" aria-label="Notifications" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span class="dot" id="bellDot" hidden></span></button>
   </header>
@@ -268,7 +281,8 @@ html,body{min-height:100vh;min-height:100lvh}
     </section>
     <section class="view" id="v-wallet" hidden>
       <div class="bal"><span>Solde disponible</span><b class="amt" data-bal>0 FCFA</b></div>
-      <div class="acts"><button class="btn green" id="bDep">Déposer</button><button class="btn yellow" id="bRet">Retirer</button></div>
+      <div class="acts"><button class="btn green" id="bDep">Déposer</button><button class="btn yellow" id="bRet" aria-describedby="retNotice">Retirer</button></div>
+      <p class="note" id="retNotice" style="margin:2px 2px 0;text-align:center"><b>Compte de gestion de services Starky</b> — les retraits ne sont pas disponibles sur ce compte. Il permet uniquement de gérer les services Starky-AI.</p>
       <div class="hrow"><h2 class="h2">Historique</h2><button class="chip rbtn" id="bRef">Actualiser</button></div>
       <ul class="txl" id="txl"></ul>
       <p class="nempty" id="txe">Aucune transaction pour le moment.</p>
@@ -311,7 +325,25 @@ html,body{min-height:100vh;min-height:100lvh}
           <svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
         </button>
       </section>
-      <button class="btn ghost settings-signout" id="pOut" style="background:#fff;color:var(--err);border-color:var(--err)">Se déconnecter</button>
+      <section class="settings-block">
+        <h3 class="settings-block-title"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>Apparence</h3>
+        <p class="settings-block-copy">Choisissez le thème de l’application.</p>
+        <div class="theme-row" role="radiogroup" aria-label="Thème">
+          <button class="theme-opt" id="thLight" type="button" role="radio" aria-checked="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+            Clair
+          </button>
+          <button class="theme-opt" id="thDark" type="button" role="radio" aria-checked="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+            Sombre
+          </button>
+          <button class="theme-opt" id="thAuto" type="button" role="radio" aria-checked="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            Auto
+          </button>
+        </div>
+      </section>
+      <button class="btn ghost settings-signout" id="pOut" style="background:var(--surface);color:var(--err);border-color:var(--err)">Se déconnecter</button>
     </section>
   </div>
   <nav class="tabs" aria-label="Navigation">
@@ -338,8 +370,8 @@ html,body{min-height:100vh;min-height:100lvh}
       <div class="field" id="pwField" hidden><div class="fi"><label for="p-pw">Nouveau mot de passe (facultatif)</label><input id="p-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"></div></div>
     </div>
     <button class="btn green" id="pSave" style="margin-top:20px" hidden>Enregistrer</button>
-    <button class="btn ghost" id="pCancel" style="background:#fff;color:var(--muted);border-color:var(--line);margin-top:12px" hidden>Annuler</button>
-    <button class="btn ghost" id="pDel" style="background:#fff;color:var(--err);border-color:var(--err);margin-top:12px">Supprimer mon compte</button>
+    <button class="btn ghost" id="pCancel" style="background:var(--surface);color:var(--muted);border-color:var(--line);margin-top:12px" hidden>Annuler</button>
+    <button class="btn ghost" id="pDel" style="background:var(--surface);color:var(--err);border-color:var(--err);margin-top:12px">Supprimer mon compte</button>
     <p class="note" style="text-align:center;margin-top:16px">Un seul compte pour tous les produits Starky-AI.</p>
   </div>
 </main>
@@ -394,6 +426,35 @@ html,body{min-height:100vh;min-height:100lvh}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
+
+  /* ---------- thème ---------- */
+  var THEME_KEY='starky_theme';
+  function applyTheme(v){
+    var root=document.documentElement;
+    if(v==='light'){root.dataset.theme='light'}
+    else if(v==='dark'){root.dataset.theme='dark'}
+    else{root.removeAttribute('data-theme')}
+    updateThemeUI(v);
+  }
+  function updateThemeUI(v){
+    var opts={light:$('thLight'),dark:$('thDark'),auto:$('thAuto')};
+    Object.keys(opts).forEach(function(k){
+      var el=opts[k];if(!el)return;
+      var on=k===v;
+      el.classList.toggle('on',on);
+      el.setAttribute('aria-checked',String(on));
+    });
+  }
+  function currentTheme(){var v=localStorage.getItem(THEME_KEY)||'auto';return v}
+  function setTheme(v){try{localStorage.setItem(THEME_KEY,v)}catch(e){}applyTheme(v)}
+  function initTheme(){
+    applyTheme(currentTheme());
+    $('thLight').addEventListener('click',function(){setTheme('light')});
+    $('thDark').addEventListener('click',function(){setTheme('dark')});
+    $('thAuto').addEventListener('click',function(){setTheme('auto')});
+  }
+  initTheme();
+
   ['phone','p-phone'].forEach(function(id){
     var el=$(id);
     el.addEventListener('input',function(){
@@ -405,7 +466,7 @@ html,body{min-height:100vh;min-height:100lvh}
   var EYE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   var EYEOFF='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4M6.5 6.6C3.6 8.4 2 12 2 12s3.5 7 10 7a9.8 9.8 0 004.4-1M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
 
-  /* ---------- navigation avec transition ---------- */
+  /* ---------- navigation ---------- */
   var current='home', busy=false;
   function show(to,dir){
     if(to===current||busy) return;
@@ -430,7 +491,7 @@ html,body{min-height:100vh;min-height:100lvh}
 
   /* ---------- ondulation ---------- */
   document.addEventListener('pointerdown',function(e){
-    var t=e.target.closest('.btn,.chip');
+    var t=e.target.closest('.btn,.chip,.av,.theme-opt');
     if(!t||t.disabled) return;
     var r=t.getBoundingClientRect(), s=Math.max(r.width,r.height), el=document.createElement('span');
     el.className='ripple';
@@ -439,7 +500,7 @@ html,body{min-height:100vh;min-height:100lvh}
     setTimeout(function(){el.remove()},650);
   });
 
-  /* ---------- voir / masquer le mot de passe ---------- */
+  /* ---------- yeux ---------- */
   document.querySelectorAll('.eye').forEach(function(b){
     b.innerHTML=EYE;
     b.addEventListener('click',function(){
@@ -577,15 +638,10 @@ html,body{min-height:100vh;min-height:100lvh}
     $('dashSub').textContent=h.sub;
     $('dashHeader').className='dh '+h.cls;
     var first=(me.name||'').split(/\s+/)[0]||'';
-    if(n==='home'){
-      $('hello').textContent=first?'Bonjour, '+first+' !':'Bonjour !';
-    }else if(n==='wallet'){
-      $('hello').textContent='Mon portefeuille';
-    }else if(n==='services'){
-      $('hello').textContent='Mes services';
-    }else if(n==='settings'){
-      $('hello').textContent='Paramètres';
-    }
+    if(n==='home'){$('hello').textContent=first?'Bonjour, '+first+' !':'Bonjour !'}
+    else if(n==='wallet'){$('hello').textContent='Mon portefeuille'}
+    else if(n==='services'){$('hello').textContent='Mes services'}
+    else if(n==='settings'){$('hello').textContent='Paramètres'}
   }
 
   /* ---------- onglets ---------- */
@@ -600,13 +656,16 @@ html,body{min-height:100vh;min-height:100lvh}
   }
   document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){view(t.dataset.v)})});
 
+  /* ---------- avatar ouvre profil ---------- */
+  $('avatarBtn').addEventListener('click',function(){fillProfile();exitEdit();show('profile','fwd')});
+
   /* ---------- pages Paramètres ---------- */
   $('openProfile').addEventListener('click',function(){fillProfile();exitEdit();show('profile','fwd')});
   $('openMsgs').addEventListener('click',function(){if(me.admin)show('msgs','fwd')});
   $('backProfile').addEventListener('click',function(){show('dashboard','back')});
   $('backMsgs').addEventListener('click',function(){show('dashboard','back')});
 
-  /* ---------- édition du profil ---------- */
+  /* ---------- édition profil ---------- */
   var editing=false;
   function enterEdit(){
     editing=true;
@@ -698,7 +757,10 @@ html,body{min-height:100vh;min-height:100lvh}
     },'Annuler');
   }
   $('bDep').addEventListener('click',function(){act(true)});
-  $('bRet').addEventListener('click',function(){act(false)});
+  /* bouton retrait désactivé + notice */
+  $('bRet').addEventListener('click',function(){
+    toast('Compte de gestion de services Starky : les retraits ne sont pas disponibles.');
+  });
 
   /* ---------- profil : enregistrement ---------- */
   $('pSave').addEventListener('click',function(){
@@ -715,11 +777,21 @@ html,body{min-height:100vh;min-height:100lvh}
       exitEdit();
     }).catch(function(e){toast(e.message)}).then(function(){load(b,false,'Enregistrer')});
   });
+
+  /* ---------- déconnexion avec confirmation ---------- */
   $('pOut').addEventListener('click',function(){
-    var t=sess&&sess.access_token;save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('openMsgs').hidden=true;
-    if(t)call(S.SUPABASE_URL+'/auth/v1/logout',{m:'POST',k:1,tok:t}).catch(function(){});
-    ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});
-    refresh();lrefresh();show('home','back');
+    sheet('Se déconnecter',function(b){
+      b.innerHTML='<p class="note" style="margin:0 0 14px">Vous serez déconnecté de votre compte STARKY-ECO. Vos données restent conservées.</p>'
+        +'<button class="btn danger" id="outOk">Confirmer la déconnexion</button>';
+      $('outOk').addEventListener('click',function(){
+        var btn=this;load(btn,true);
+        var t=sess&&sess.access_token;
+        if(t)call(S.SUPABASE_URL+'/auth/v1/logout',{m:'POST',k:1,tok:t}).catch(function(){});
+        save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('openMsgs').hidden=true;$('sheet').hidden=true;
+        ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});
+        refresh();lrefresh();show('home','back');
+      });
+    },'Annuler');
   });
 
   /* ---------- vérification paiement ---------- */
@@ -813,7 +885,7 @@ html,body{min-height:100vh;min-height:100lvh}
       .catch(function(e){toast(e.message)}).then(function(){load(b,false,'Envoyer à tous')});
   });
 
-  /* ---------- suppression compte ---------- */
+  /* ---------- suppression compte avec confirmation ---------- */
   $('pDel').addEventListener('click',function(){
     sheet('Supprimer mon compte',function(b){
       b.innerHTML='<p class="note" style="margin:0 0 12px">Cette action est <b>définitive</b> : votre compte et votre accès à tous les produits Starky-AI seront supprimés. L’historique de vos paiements est conservé pour la comptabilité. Votre solde doit être à 0.</p>'
