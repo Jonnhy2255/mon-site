@@ -217,6 +217,13 @@ html,body{min-height:100vh;min-height:100lvh}
 .screen{min-height:100vh;min-height:100lvh}
 }
 .settings-signout{margin-top:auto!important}
+.service-icon{position:relative;overflow:hidden}.service-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--surface)}
+button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit;cursor:pointer;transition:border-color .2s}button.service-card:hover{border-color:var(--green)}button.service-card:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.premium{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#F5B82E,#FFD66B);color:#5A3A00!important;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;vertical-align:middle}
+#hBadge{margin-left:6px}
+.plan{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;margin-bottom:8px}
+.plan.on{border-color:var(--green);background:var(--soft)}
+.plan b{display:block;font-size:14px}.plan small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4;margin-top:2px}.plan .pp{margin-left:auto;font-weight:800;font-size:14px;white-space:nowrap}
 </style>
 </head>
 <body data-screen="home">
@@ -269,7 +276,7 @@ html,body{min-height:100vh;min-height:100lvh}
 <main class="screen dash" id="dashboard" hidden>
   <header class="dh" id="dashHeader">
     <button class="av" id="avatarBtn" aria-label="Ouvrir mon profil"><span id="avatar">K</span></button>
-    <div class="who"><b id="hello">Bonjour !</b><small id="dashSub">Bienvenue sur STARKY-ECO.</small></div>
+    <div class="who"><b id="hello">Bonjour !</b><small id="dashSub">Bienvenue sur STARKY-ECO.</small><span class="premium" id="hBadge" hidden>★ Premium</span></div>
     <button class="chip bell" id="bell" aria-label="Notifications" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span class="dot" id="bellDot" hidden></span></button>
   </header>
   <div class="dbody">
@@ -302,6 +309,11 @@ html,body{min-height:100vh;min-height:100lvh}
           <div class="service-copy"><b>STARKY-ECO</b><small>Votre portefeuille et vos transactions.</small></div>
           <span class="service-state">Disponible</span>
         </article>
+        <button type="button" class="service-card" id="sportCard">
+          <span class="service-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg><img src="icons/starky-sports.png" alt="" onerror="this.style.display='none'"></span>
+          <div class="service-copy"><b>STARKY-SPORTS · Abonnement</b><small id="sportSub">Pronostics, surebets et combinés premium.</small></div>
+          <span class="service-state" id="sportState">S’abonner</span>
+        </button>
         <article class="service-card pending">
           <span class="service-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg></span>
           <div class="service-copy"><b>Autres services</b><small>Les prochains services Starky-AI apparaîtront ici.</small></div>
@@ -697,19 +709,19 @@ html,body{min-height:100vh;min-height:100lvh}
 
   /* ---------- portefeuille ---------- */
   var STAT={successful:'Réussi',failed:'Échoué',cancelled:'Annulé',canceled:'Annulé',expired:'Expiré',rejected:'Refusé',declined:'Refusé',refunded:'Remboursé'};
-  var TYPE={collect:'Dépôt',payout:'Retrait'};
+  var TYPE={collect:'Dépôt',payout:'Retrait',sub:'Abonnement'};
   function dt(v){var d=v?new Date(v):null;return d&&!isNaN(d)?d.toLocaleString('fr-FR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—'}
   function loadTx(q){
     return token().then(function(t){
-      return sb('/rest/v1/payment_history?select=reference,type,status,amount,operator,phone,launched_at,finalized_at&order=finalized_at.desc&limit=100',{tok:t});
-    }).then(function(r){tx=Array.isArray(r)?r:[];render()})
+      return Promise.all([sb('/rest/v1/payment_history?select=reference,type,status,amount,operator,phone,launched_at,finalized_at&order=finalized_at.desc&limit=100',{tok:t}),sb('/rest/v1/subscription_payments?select=id,plan,amount,created_at&order=created_at.desc&limit=100',{tok:t}).catch(function(){return[]})]);
+    }).then(function(a){var r=Array.isArray(a[0])?a[0]:[],sp=(Array.isArray(a[1])?a[1]:[]).map(function(p){return{reference:p.id,type:'sub',status:'successful',amount:p.amount,operator:'Starky-Sports ('+((PD[p.plan]||{}).n||p.plan)+')',finalized_at:p.created_at,launched_at:p.created_at}});tx=r.concat(sp).sort(function(x,y){return new Date(y.finalized_at||0)-new Date(x.finalized_at||0)});render();loadSub()})
       .catch(function(e){if(!q)toast('Historique indisponible : '+e.message)});
   }
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function render(){
     var bal=0,ul=$('txl');ul.textContent='';
     tx.forEach(function(x){
-      var out=x.type==='payout',ok=x.status==='successful';
+      var out=x.type==='payout'||x.type==='sub',ok=x.status==='successful';
       if(ok)bal+=out?-x.amount:+x.amount;
       var li=el('li','tx'),d=el('div','tt');
       li.tabIndex=0;li.setAttribute('role','button');
@@ -720,7 +732,7 @@ html,body{min-height:100vh;min-height:100lvh}
       li.addEventListener('keydown',function(e){if(e.key==='Enter')detail(x)});
       ul.appendChild(li);
     });
-    document.querySelectorAll('[data-bal]').forEach(function(e){e.textContent=fmt(bal)});
+    curBal=bal;document.querySelectorAll('[data-bal]').forEach(function(e){e.textContent=fmt(bal)});
     $('txe').hidden=tx.length>0;
   }
 
@@ -788,7 +800,7 @@ html,body{min-height:100vh;min-height:100lvh}
         var btn=this;load(btn,true);
         var t=sess&&sess.access_token;
         if(t)call(S.SUPABASE_URL+'/auth/v1/logout',{m:'POST',k:1,tok:t}).catch(function(){});
-        save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
+        save(null);me={};tx=[];sub=null;notifs=[];clearInterval(wt);clearInterval(rt);renderSub();$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
         ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});
         refresh();lrefresh();show('home','back');
       });
@@ -823,6 +835,49 @@ html,body{min-height:100vh;min-height:100lvh}
     }else toast('Transaction : '+lab.toLowerCase()+'.');
     loadTx(true);
   }
+
+  /* ---------- Starky-Sports abonnement ---------- */
+  var curBal=0,sub=null;
+  var PD={daily:{n:'Journalier',d:'Pronostics et pronostics premium. Sans surebets.'},weekly:{n:'Hebdomadaire',d:'Journalier + surebets.'},monthly:{n:'Mensuel',d:'Hebdomadaire + combinés premium.'},yearly:{n:'Annuel',d:'Comme le mensuel, au meilleur prix.'}};
+  var DEF=[{code:'daily',price:750,days:1},{code:'weekly',price:2000,days:7},{code:'monthly',price:6000,days:30},{code:'yearly',price:50000,days:365}];
+  function subOn(){return !!sub&&new Date(sub.ends_at)>new Date()}
+  function renderSub(){
+    var on=subOn();
+    $('sportState').textContent=on?'★ Premium':'S’abonner';
+    $('sportState').className='service-state'+(on?' premium':'');
+    $('sportSub').textContent=on?(PD[sub.plan]||{n:sub.plan}).n+' · expire le '+dt(sub.ends_at):'Pronostics, surebets et combinés premium.';
+    $('hBadge').hidden=!on;
+  }
+  function loadSub(){
+    return token().then(function(t){return sb('/rest/v1/subscriptions?select=plan,ends_at&limit=1',{tok:t})})
+      .then(function(r){sub=Array.isArray(r)&&r[0]||null;renderSub()}).catch(function(){});
+  }
+  function openSports(){
+    token().then(function(t){return sb('/rest/v1/plans?select=code,price,days&order=price.asc',{tok:t})}).catch(function(){return[]}).then(function(r){
+      var L=Array.isArray(r)&&r.length?r:DEF,pick=L[0].code;
+      sheet('Starky-Sports · Abonnement',function(b){
+        var p=el('p','note',subOn()?'Premium actif jusqu’au '+dt(sub.ends_at)+'. Un nouvel achat prolonge votre abonnement.':'Un seul compte : l’abonnement est activé automatiquement dans Starky-Sports.');
+        p.style.margin='0 0 12px';b.appendChild(p);
+        L.forEach(function(x){
+          var d=PD[x.code]||{n:x.code,d:''},bt=el('button','plan'+(x.code===pick?' on':'')),w=el('span');
+          bt.type='button';w.append(el('b','',d.n),el('small','',d.d));bt.append(w,el('span','pp',fmt(x.price)));
+          bt.addEventListener('click',function(){pick=x.code;b.querySelectorAll('.plan').forEach(function(e){e.classList.toggle('on',e===bt)})});
+          b.appendChild(bt);
+        });
+        var er=el('p','msg'),ok=el('button','btn green','Payer l’abonnement');
+        b.append(el('p','note','Solde disponible : '+fmt(curBal)+'. Le montant est débité de votre portefeuille.'),er,ok);
+        ok.addEventListener('click',function(){
+          var pl=L.filter(function(x){return x.code===pick})[0];
+          if(curBal<pl.price){er.textContent='Solde insuffisant. Déposez d’abord de l’argent dans Portefeuille.';return}
+          er.textContent='';load(ok,true);
+          token().then(function(t){return sb('/rest/v1/rpc/subscribe',{m:'POST',tok:t,b:{p_plan:pick}})})
+            .then(function(){$('sheet').hidden=true;toast('Abonnement Premium activé !');loadTx(true)})
+            .catch(function(e){er.textContent=/insufficient/.test(e.message)?'Solde insuffisant.':/downgrade/.test(e.message)?'Une formule supérieure est déjà active.':e.message;load(ok,false,'Payer l’abonnement')});
+        });
+      },'Annuler');
+    });
+  }
+  $('sportCard').addEventListener('click',openSports);
 
   /* ---------- timers ---------- */
   function startTimers(){
@@ -904,7 +959,7 @@ html,body{min-height:100vh;min-height:100lvh}
       $('dok').addEventListener('click',function(){
         var btn=this;load(btn,true);
         token().then(function(t){return sb('/rest/v1/rpc/delete_my_account',{m:'POST',tok:t,b:{}})}).then(function(){
-          save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
+          save(null);me={};tx=[];sub=null;notifs=[];clearInterval(wt);clearInterval(rt);renderSub();$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
           ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});refresh();lrefresh();show('home','back');toast('Votre compte a été supprimé.');
         }).catch(function(e){
           $('derr').textContent=/balance_not_zero/.test(e.message)?'Votre solde n’est pas nul : retirez-le avant de supprimer votre compte.':e.message;
