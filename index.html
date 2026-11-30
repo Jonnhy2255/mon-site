@@ -44,7 +44,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 
 @keyframes enterFwd{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
 @keyframes leaveFwd{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-48px)}}
-@keyframes enterBack{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@keyframes enterBack{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
 @keyframes leaveBack{from{opacity:1;transform:none}to{opacity:0;transform:translateX(48px)}}
 .enter-fwd{animation:enterFwd .38s cubic-bezier(.2,.8,.2,1) both}
 .leave-fwd{animation:leaveFwd .3s ease-in both;pointer-events:none}
@@ -151,6 +151,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .bal{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;width:100%;border:0;border-radius:22px;padding:20px;font-family:inherit;background:linear-gradient(135deg,#0B4D2B,#138A47);color:#fff;box-shadow:0 8px 24px rgba(15,107,58,.25)}
 .bal span{font-size:13px;color:#E3F3E9}.bal .amt{font-size:32px;font-weight:800;letter-spacing:-.5px}.bal small{font-size:12.5px;color:var(--lime);font-weight:700}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts.one{grid-template-columns:1fr}
 .acts .btn:disabled{background:#DCE5E0;color:#5B6B63;box-shadow:none;cursor:not-allowed;opacity:.7}
 .h2{margin:6px 2px 0;font-size:16px}
 .txl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -159,7 +160,10 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .tic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .tic.in{background:var(--soft);color:var(--green)}.tic.out{background:#FFF1D0;color:#7A4B00}
 .tt{flex:1;min-width:0}.tt b{display:block;font-size:14px}.tt small{font-size:12px;color:var(--muted)}
-.ta{font-weight:800;font-size:14px;white-space:nowrap}.ta.bad{color:var(--muted);text-decoration:line-through}
+.ta{font-weight:800;font-size:14px;white-space:nowrap}
+.ta.ok{color:var(--green)}
+.ta.ko{color:var(--err)}
+.ta.bad{color:var(--muted);text-decoration:line-through}
 .info{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;line-height:1.5;color:var(--muted)}.info b{display:block;color:var(--ink);font-size:14px}
 .note{margin:6px 2px 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .card2{background:var(--surface);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 16px rgba(16,35,26,.06)}
@@ -175,9 +179,9 @@ select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;backgroun
 .settings-intro{padding:2px 2px 0}.settings-eyebrow{margin:0 0 5px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.settings-intro h2{margin:0;font-size:23px;letter-spacing:-.5px}.settings-intro p:last-child{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
 .settings-block{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 16px rgba(16,35,26,.06)}.settings-block-title{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16px;font-weight:800}.settings-block-title svg{color:var(--green)}.settings-block-copy{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.45}
 .settings-menu{padding:6px 18px}.settings-menu .settings-block-title{margin-top:12px}.settings-menu .settings-block-copy{margin-bottom:8px}.settings-row{width:100%;display:flex;align-items:center;gap:11px;padding:13px 0;border:0;background:none;color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}.settings-row+.settings-row{border-top:1px solid var(--line)}.settings-row:hover .settings-row-icon{background:var(--soft);color:var(--green);border-color:#B9D9C6}.settings-row:focus-visible{outline:3px solid var(--lime);outline-offset:-2px;border-radius:10px}.settings-row-icon{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:#708077;display:flex;align-items:center;justify-content:center;transition:background-color .2s,color .2s,border-color .2s}.settings-row-copy{flex:1;min-width:0}.settings-row-copy b{display:block;font-size:14px}.settings-row-copy small{display:block;margin-top:2px;color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.settings-chevron{width:18px;height:18px;flex:none;color:#82938A}
-/* thème */
+/* thème : animation uniquement sur le conteneur global */
 .theme-row{display:flex;gap:10px;margin-top:6px}
-.theme-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.theme-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
 .theme-opt:hover{border-color:#B9D9C6}
 .theme-opt.on{border-color:var(--green);background:var(--soft);color:var(--green)}
 .theme-opt svg{width:22px;height:22px}
@@ -214,7 +218,6 @@ select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;backgroun
 html,body{min-height:100vh;min-height:100lvh}
 .screen{min-height:100vh;min-height:100lvh}
 }
-/* bouton déconnexion tout en bas */
 .settings-signout{margin-top:auto!important}
 </style>
 </head>
@@ -281,8 +284,10 @@ html,body{min-height:100vh;min-height:100lvh}
     </section>
     <section class="view" id="v-wallet" hidden>
       <div class="bal"><span>Solde disponible</span><b class="amt" data-bal>0 FCFA</b></div>
-      <div class="acts"><button class="btn green" id="bDep">Déposer</button><button class="btn yellow" id="bRet" aria-describedby="retNotice">Retirer</button></div>
-      <p class="note" id="retNotice" style="margin:2px 2px 0;text-align:center"><b>Compte de gestion de services Starky</b> — les retraits ne sont pas disponibles sur ce compte. Il permet uniquement de gérer les services Starky-AI.</p>
+      <div class="acts" id="walletActs">
+        <button class="btn green" id="bDep">Déposer</button>
+        <button class="btn yellow" id="bRet" hidden>Retirer</button>
+      </div>
       <div class="hrow"><h2 class="h2">Historique</h2><button class="chip rbtn" id="bRef">Actualiser</button></div>
       <ul class="txl" id="txl"></ul>
       <p class="nempty" id="txe">Aucune transaction pour le moment.</p>
@@ -445,7 +450,7 @@ html,body{min-height:100vh;min-height:100lvh}
       el.setAttribute('aria-checked',String(on));
     });
   }
-  function currentTheme(){var v=localStorage.getItem(THEME_KEY)||'auto';return v}
+  function currentTheme(){return localStorage.getItem(THEME_KEY)||'auto'}
   function setTheme(v){try{localStorage.setItem(THEME_KEY,v)}catch(e){}applyTheme(v)}
   function initTheme(){
     applyTheme(currentTheme());
@@ -489,9 +494,9 @@ html,body{min-height:100vh;min-height:100lvh}
   $('backLogin').addEventListener('click',function(){show('home','back')});
   $('toSignup').addEventListener('click',function(e){e.preventDefault();show('signup','fwd')});
 
-  /* ---------- ondulation ---------- */
+  /* ---------- ondulation : uniquement sur .btn, .chip, .av (pas les .theme-opt) ---------- */
   document.addEventListener('pointerdown',function(e){
-    var t=e.target.closest('.btn,.chip,.av,.theme-opt');
+    var t=e.target.closest('.btn,.chip,.av');
     if(!t||t.disabled) return;
     var r=t.getBoundingClientRect(), s=Math.max(r.width,r.height), el=document.createElement('span');
     el.className='ripple';
@@ -711,7 +716,8 @@ html,body{min-height:100vh;min-height:100lvh}
       var li=el('li','tx'),d=el('div','tt');
       li.tabIndex=0;li.setAttribute('role','button');
       d.append(el('b','',TYPE[x.type]||x.type),el('small','',dt(x.finalized_at)+' · '+(STAT[x.status]||x.status)));
-      li.append(el('span','tic '+(out?'out':'in'),out?'↑':'↓'),d,el('span','ta'+(ok?'':' bad'),(out?'−':'+')+fmt(x.amount)));
+      var ta=el('span','ta '+(ok?'ok':'ko'),(out?'−':'+')+fmt(x.amount));
+      li.append(el('span','tic '+(out?'out':'in'),out?'↑':'↓'),d,ta);
       li.addEventListener('click',function(){detail(x)});
       li.addEventListener('keydown',function(e){if(e.key==='Enter')detail(x)});
       ul.appendChild(li);
@@ -757,10 +763,7 @@ html,body{min-height:100vh;min-height:100lvh}
     },'Annuler');
   }
   $('bDep').addEventListener('click',function(){act(true)});
-  /* bouton retrait désactivé + notice */
-  $('bRet').addEventListener('click',function(){
-    toast('Compte de gestion de services Starky : les retraits ne sont pas disponibles.');
-  });
+  $('bRet').addEventListener('click',function(){act(false)});
 
   /* ---------- profil : enregistrement ---------- */
   $('pSave').addEventListener('click',function(){
@@ -787,7 +790,7 @@ html,body{min-height:100vh;min-height:100lvh}
         var btn=this;load(btn,true);
         var t=sess&&sess.access_token;
         if(t)call(S.SUPABASE_URL+'/auth/v1/logout',{m:'POST',k:1,tok:t}).catch(function(){});
-        save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('openMsgs').hidden=true;$('sheet').hidden=true;
+        save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.remove('one');$('sheet').hidden=true;
         ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});
         refresh();lrefresh();show('home','back');
       });
@@ -854,11 +857,19 @@ html,body{min-height:100vh;min-height:100lvh}
   }
   function markSeen(){seen=notifs.map(function(n){return n.id});try{localStorage.setItem('starky_seen',JSON.stringify(seen))}catch(e){}renderNotifs()}
 
-  /* ---------- admin ---------- */
+  /* ---------- admin : cache le bouton retrait si non admin ---------- */
   function checkAdmin(){
     return token().then(function(t){return sb('/rest/v1/admins?select=user_id',{tok:t})}).then(function(r){
-      me.admin=Array.isArray(r)&&r.length>0;$('openMsgs').hidden=!me.admin;
-    }).catch(function(){me.admin=false;$('openMsgs').hidden=true});
+      me.admin=Array.isArray(r)&&r.length>0;
+      $('openMsgs').hidden=!me.admin;
+      $('bRet').hidden=!me.admin;
+      $('walletActs').classList.toggle('one',!me.admin);
+    }).catch(function(){
+      me.admin=false;
+      $('openMsgs').hidden=true;
+      $('bRet').hidden=true;
+      $('walletActs').classList.add('one');
+    });
   }
   function loadAdminMsgs(){
     token().then(function(t){return sb('/rest/v1/notifications?select=id,title,body,created_at,expires_at&order=created_at.desc&limit=50',{tok:t})}).then(function(r){
@@ -888,14 +899,14 @@ html,body{min-height:100vh;min-height:100lvh}
   /* ---------- suppression compte avec confirmation ---------- */
   $('pDel').addEventListener('click',function(){
     sheet('Supprimer mon compte',function(b){
-      b.innerHTML='<p class="note" style="margin:0 0 12px">Cette action est <b>définitive</b> : votre compte et votre accès à tous les produits Starky-AI seront supprimés. L’historique de vos paiements est conservé pour la comptabilité. Votre solde doit être à 0.</p>'
+      b.innerHTML='<p class="note" style="margin:0 0 12px">Cette action est <b>définitive</b> : votre compte et votre accès à tous les produits Starky-AI seront supprimés. <b>L’historique est gardé pour la traçabilité.</b> Votre solde doit être à 0.</p>'
         +'<div class="field"><div class="fi"><label for="dconf">Tapez SUPPRIMER pour confirmer</label><input id="dconf" type="text" autocomplete="off" autocapitalize="characters"></div></div><p class="msg" id="derr"></p>'
         +'<button class="btn danger" id="dok" disabled>Supprimer définitivement</button>';
       $('dconf').addEventListener('input',function(){$('dok').disabled=this.value.trim().toUpperCase()!=='SUPPRIMER'});
       $('dok').addEventListener('click',function(){
         var btn=this;load(btn,true);
         token().then(function(t){return sb('/rest/v1/rpc/delete_my_account',{m:'POST',tok:t,b:{}})}).then(function(){
-          save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('openMsgs').hidden=true;$('sheet').hidden=true;
+          save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
           ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});refresh();lrefresh();show('home','back');toast('Votre compte a été supprimé.');
         }).catch(function(e){
           $('derr').textContent=/balance_not_zero/.test(e.message)?'Votre solde n’est pas nul : retirez-le avant de supprimer votre compte.':e.message;
