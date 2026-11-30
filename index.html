@@ -87,7 +87,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .page{background:#fff}
 .bar{position:sticky;top:0;z-index:10;background:#fff;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 12px;border-bottom:1px solid var(--line)}
 .bar h1{flex:1;margin:0;font-size:19px;font-weight:800}
-.step{font-size:12px;font-weight:700;color:var(--green);background:var(--soft);border-radius:12px;padding:5px 10px}
+.bar .rbtn{height:34px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:700}
 .pbody{padding:20px 24px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;flex:1}
 .sub{margin:0 0 20px;font-size:14px;line-height:1.5;color:var(--muted)}
 .fields{display:flex;flex-direction:column;gap:12px}
@@ -98,6 +98,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .fi label{font-size:12px;color:var(--muted)}
 .fi input{border:0;outline:0;padding:0;font:600 15px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:none;width:100%}
 .fi input::placeholder{color:#7A8B82;font-weight:400}
+.fi input:disabled{color:var(--muted);background:none;opacity:.85}
 .prow{display:flex;align-items:center;gap:10px}
 .pre{font:700 15px 'Plus Jakarta Sans',sans-serif;color:var(--ink);padding-right:10px;border-right:1.5px solid var(--line);user-select:none}
 .prow input{flex:1;min-width:0}
@@ -121,7 +122,10 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .dash{background:#F3F7F4}
-.dh{background:linear-gradient(180deg,#0B4D2B,#0F6B3A);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 28px;border-radius:0 0 28px 28px;display:flex;align-items:center;gap:12px}
+.dh{background:linear-gradient(180deg,#0B4D2B,#0F6B3A);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 28px;border-radius:0 0 28px 28px;display:flex;align-items:center;gap:12px;transition:background .3s}
+.dh.wallet{background:linear-gradient(180deg,#0B4D2B,#138A47)}
+.dh.services{background:linear-gradient(180deg,#0B4D2B,#0F6B3A)}
+.dh.settings{background:linear-gradient(180deg,#0B4D2B,#0F6B3A)}
 .av{width:48px;height:48px;border-radius:50%;background:var(--yellow);color:#0B3D22;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
 .who{flex:1;min-width:0}
 .who b{display:block;font-size:17px}
@@ -130,16 +134,10 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .chip.bell:hover:not(:disabled){background:rgba(255,255,255,.26)}
 .dot{position:absolute;top:9px;right:10px;width:11px;height:11px;border-radius:50%;background:var(--yellow);border:2px solid #0F6B3A}
 .dbody{padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
-.alert{display:flex;gap:12px;background:#FFF1D0;color:#5E3A00;border:1.5px solid #F0C36A;border-radius:16px;padding:14px;font-size:13px;line-height:1.45;animation:rise .5s .1s both}
-.alert b{display:block;font-size:14px}
-.alert svg{flex:none;margin-top:1px}
 .empty{background:#fff;border-radius:20px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;box-shadow:0 4px 16px rgba(16,35,26,.06);animation:rise .5s .2s both}
 .empty .ic{width:72px;height:72px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
 .empty h2{margin:0;font-size:18px}
 .empty p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--muted)}
-.btn.locked{background:#DCE5E0;color:#4A5D53;cursor:not-allowed;box-shadow:none}
-.btn.locked:hover,.btn.locked:active{transform:none}
-.empty small{font-size:12.5px;color:var(--muted)}
 .tabs{position:sticky;bottom:0;margin-top:auto;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(10px + env(safe-area-inset-bottom,0px))}
 .tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#5F6F66;padding:4px 0;min-height:48px}
 .tab.on{color:var(--green)}
@@ -167,13 +165,11 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .sb h2{margin:0 0 14px;font-size:18px}.sb .btn{margin-top:14px}.sb .fields{margin-bottom:4px}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px}dt{color:var(--muted)}dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
 select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;background:none;color:var(--ink);width:100%}
-.fi input:disabled{color:var(--muted);background:none}
 
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rbtn{height:34px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:700}
 .settings-intro{padding:2px 2px 0}.settings-eyebrow{margin:0 0 5px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.settings-intro h2{margin:0;font-size:23px;letter-spacing:-.5px}.settings-intro p:last-child{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
 .settings-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 16px rgba(16,35,26,.06)}.settings-block-title{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16px;font-weight:800}.settings-block-title svg{color:var(--green)}.settings-block-copy{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.45}
-.settings-account{display:flex;align-items:center;gap:13px;margin:12px 0 16px}.settings-account-avatar{width:54px;height:54px;flex:none;border-radius:50%;background:var(--yellow);color:#0B3D22;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;box-shadow:0 4px 12px rgba(245,184,46,.28)}.settings-account-copy{min-width:0}.settings-account-copy b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.settings-account-copy small{display:block;margin-top:3px;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.settings-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:14px;background:var(--soft);border:1px solid #CBE0D2;color:var(--muted);font-size:12.5px;font-weight:700}.settings-status-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;background:#fff;color:var(--green);font-size:11.5px;font-weight:800}.settings-status-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--lime)}
 .settings-menu{padding:6px 18px}.settings-menu .settings-block-title{margin-top:12px}.settings-menu .settings-block-copy{margin-bottom:8px}.settings-row{width:100%;display:flex;align-items:center;gap:11px;padding:13px 0;border:0;background:none;color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}.settings-row+.settings-row{border-top:1px solid var(--line)}.settings-row:hover .settings-row-icon{background:var(--soft);color:var(--green);border-color:#B9D9C6}.settings-row:focus-visible{outline:3px solid var(--lime);outline-offset:-2px;border-radius:10px}.settings-row-icon{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:10px;background:#F7FAF8;color:#708077;display:flex;align-items:center;justify-content:center;transition:background-color .2s,color .2s,border-color .2s}.settings-row-copy{flex:1;min-width:0}.settings-row-copy b{display:block;font-size:14px}.settings-row-copy small{display:block;margin-top:2px;color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.settings-chevron{width:18px;height:18px;flex:none;color:#82938A}
 .services-hero{background:linear-gradient(135deg,#0B4D2B,#138A47);border-radius:22px;padding:20px;color:#fff;box-shadow:0 8px 24px rgba(15,107,58,.22)}.services-hero p{margin:0;color:#E3F3E9;font-size:13px;line-height:1.45}.services-hero p:first-child{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.services-hero h2{margin:6px 0 7px;font-size:23px;letter-spacing:-.5px}.services-list{display:flex;flex-direction:column;gap:10px}.service-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px;box-shadow:0 3px 12px rgba(16,35,26,.04)}.service-icon{width:44px;height:44px;flex:none;border-radius:14px;background:var(--soft);color:var(--green);display:flex;align-items:center;justify-content:center}.service-copy{flex:1;min-width:0}.service-copy b{display:block;font-size:14px}.service-copy small{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.4}.service-state{flex:none;border-radius:999px;background:#E6F3EB;color:var(--green);padding:5px 8px;font-size:11px;font-weight:800}.service-card.pending{background:#FAFCFA}.service-card.pending .service-icon{background:#F3F5F4;color:#708077}.service-card.pending .service-state{background:#F0F2F1;color:#708077}
 .fi textarea{border:0;outline:0;padding:0;font:600 15px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:none;width:100%;resize:none}
@@ -257,9 +253,9 @@ html,body{min-height:100vh;min-height:100lvh}
 
 <!-- ===== TABLEAU DE BORD ===== -->
 <main class="screen dash" id="dashboard" hidden>
-  <header class="dh">
+  <header class="dh" id="dashHeader">
     <span class="av" id="avatar">K</span>
-    <div class="who"><b id="hello">Bonjour !</b><small>Bienvenue sur STARKY-ECO.</small></div>
+    <div class="who"><b id="hello">Bonjour !</b><small id="dashSub">Bienvenue sur STARKY-ECO.</small></div>
     <button class="chip bell" id="bell" aria-label="Notifications" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span class="dot" id="bellDot" hidden></span></button>
   </header>
   <div class="dbody">
@@ -269,7 +265,6 @@ html,body{min-height:100vh;min-height:100lvh}
         <h2>Bienvenue sur STARKY-ECO</h2>
         <p>Retrouvez votre solde et vos opérations dans l’onglet <b>Portefeuille</b>. Vos informations personnelles sont dans <b>Paramètres</b>.</p>
       </div>
-      <div class="info"><b>Un seul compte Starky-AI</b>Votre compte STARKY-ECO fonctionne avec tous les produits Starky-AI.</div>
     </section>
     <section class="view" id="v-wallet" hidden>
       <div class="bal"><span>Solde disponible</span><b class="amt" data-bal>0 FCFA</b></div>
@@ -302,14 +297,6 @@ html,body{min-height:100vh;min-height:100lvh}
         <p class="settings-eyebrow">Espace personnel</p>
         <h2>Paramètres</h2>
       </div>
-      <section class="settings-block">
-        <h3 class="settings-block-title"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Compte</h3>
-        <div class="settings-account">
-          <span class="settings-account-avatar" id="settingsAvatar">S</span>
-          <div class="settings-account-copy"><b id="settingsName">Mon profil</b><small id="settingsEmail">Vos informations personnelles</small></div>
-        </div>
-        <div class="settings-status-row"><span>Statut du compte</span><span class="settings-status-badge">Actif</span></div>
-      </section>
       <section class="settings-block settings-menu" aria-label="Gestion du compte">
         <h3 class="settings-block-title"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Gestion du compte</h3>
         <p class="settings-block-copy">Accédez à vos informations et aux outils de votre compte.</p>
@@ -335,27 +322,29 @@ html,body{min-height:100vh;min-height:100lvh}
   </nav>
 </main>
 
-<!-- ===== PAGE PROFIL (Paramètres > Profil) ===== -->
+<!-- ===== PAGE PROFIL ===== -->
 <main class="screen page" id="profile" hidden>
   <header class="bar">
     <button class="chip back" id="backProfile" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <h1>Mon profil</h1>
+    <button class="chip rbtn" id="editToggle" type="button">Éditer</button>
   </header>
   <div class="pbody">
     <p class="sub">Mettez à jour vos informations de connexion et de paiement.</p>
     <div class="fields">
-      <div class="field"><div class="fi"><label for="p-name">Nom et prénom</label><input id="p-name" type="text" autocomplete="name"></div></div>
+      <div class="field"><div class="fi"><label for="p-name">Nom et prénom</label><input id="p-name" type="text" autocomplete="name" disabled></div></div>
       <div class="field"><div class="fi"><label for="p-email">Adresse email (identifiant de connexion)</label><input id="p-email" type="email" disabled></div></div>
-      <div><div class="field"><div class="fi"><label for="p-phone">Numéro de téléphone</label><div class="prow"><span class="pre">+225</span><input id="p-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div></div></div><p class="note">Ce numéro est utilisé pour vos transactions : dépôts et retraits.</p></div>
-      <div class="field"><div class="fi"><label for="p-pw">Nouveau mot de passe (facultatif)</label><input id="p-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"></div></div>
+      <div><div class="field"><div class="fi"><label for="p-phone">Numéro de téléphone</label><div class="prow"><span class="pre">+225</span><input id="p-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" disabled></div></div></div><p class="note">Ce numéro est utilisé pour vos transactions : dépôts et retraits.</p></div>
+      <div class="field" id="pwField" hidden><div class="fi"><label for="p-pw">Nouveau mot de passe (facultatif)</label><input id="p-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"></div></div>
     </div>
-    <button class="btn green" id="pSave" style="margin-top:20px">Enregistrer</button>
+    <button class="btn green" id="pSave" style="margin-top:20px" hidden>Enregistrer</button>
+    <button class="btn ghost" id="pCancel" style="background:#fff;color:var(--muted);border-color:var(--line);margin-top:12px" hidden>Annuler</button>
     <button class="btn ghost" id="pDel" style="background:#fff;color:var(--err);border-color:var(--err);margin-top:12px">Supprimer mon compte</button>
     <p class="note" style="text-align:center;margin-top:16px">Un seul compte pour tous les produits Starky-AI.</p>
   </div>
 </main>
 
-<!-- ===== PAGE MESSAGES (Paramètres > Messages, admin) ===== -->
+<!-- ===== PAGE MESSAGES (admin) ===== -->
 <main class="screen page" id="msgs" hidden>
   <header class="bar">
     <button class="chip back" id="backMsgs" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -393,8 +382,7 @@ html,body{min-height:100vh;min-height:100lvh}
 <!-- ===== NOTIFICATIONS ===== -->
 <main class="screen page" id="notifs" hidden>
   <header class="bar"><button class="chip back" id="backNotifs" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>Notifications</h1></header>
-  <ul class="nlist" id="nlist">
-  </ul>
+  <ul class="nlist" id="nlist"></ul>
   <p class="nempty" id="nempty" hidden>Aucun message pour le moment.</p>
 </main>
 
@@ -440,7 +428,7 @@ html,body{min-height:100vh;min-height:100lvh}
   $('backLogin').addEventListener('click',function(){show('home','back')});
   $('toSignup').addEventListener('click',function(e){e.preventDefault();show('signup','fwd')});
 
-  /* ---------- ondulation au clic ---------- */
+  /* ---------- ondulation ---------- */
   document.addEventListener('pointerdown',function(e){
     var t=e.target.closest('.btn,.chip');
     if(!t||t.disabled) return;
@@ -469,7 +457,7 @@ html,body{min-height:100vh;min-height:100lvh}
     show('dashboard','back');
   });
 
-  /* ---------- Supabase Auth ---------- */
+  /* ---------- Supabase ---------- */
   var S=window.STARKY||{},BR=String((window.STARKY||{}).BRIDGE||'').replace(/\/+$/,''),SK='starky_session',sess=null,me={},tx=[],tt,wt;
   try{sess=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
   function save(v){sess=v;try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}}
@@ -551,7 +539,10 @@ html,body{min-height:100vh;min-height:100lvh}
       .then(function(){load(b,false,'Se connecter');lrefresh()});
   });
 
-  /* ---------- entrée dans l'application ---------- */
+  /* ---------- entrée ---------- */
+  function fillProfile(){
+    $('p-name').value=me.name;$('p-email').value=me.email||'';$('p-phone').value=me.phone;
+  }
   function enter(){
     return token().then(function(t){return sb('/auth/v1/user',{tok:t})}).then(function(u){
       var md=u.user_metadata||{};
@@ -559,10 +550,7 @@ html,body{min-height:100vh;min-height:100lvh}
       var first=me.name.split(/\s+/)[0]||'';
       $('hello').textContent=first?'Bonjour, '+first+' !':'Bonjour !';
       $('avatar').textContent=(first||me.email||'S').charAt(0).toUpperCase();
-      $('p-name').value=me.name;$('p-email').value=me.email||'';$('p-phone').value=me.phone;
-      $('settingsAvatar').textContent=(first||me.email||'S').charAt(0).toUpperCase();
-      $('settingsName').textContent=me.name||'Mon profil';
-      $('settingsEmail').textContent=me.email||'Vos informations personnelles';
+      fillProfile();
       view('home');show('dashboard','fwd');startTimers();
       return Promise.all([loadTx(true),loadNotifs(),checkAdmin()]);
     });
@@ -577,22 +565,73 @@ html,body{min-height:100vh;min-height:100lvh}
   function bootDone(){setTimeout(function(){var b=$('boot');b.classList.add('off');setTimeout(function(){b.remove()},450)},Math.max(0,800-(Date.now()-t0)))}
   if(sess) token().then(enter).catch(function(){}).then(bootDone); else bootDone();
 
-  /* ---------- onglets du tableau de bord ---------- */
+  /* ---------- header dynamique ---------- */
+  var HEADERS={
+    home:{sub:'Bienvenue sur STARKY-ECO.',cls:''},
+    wallet:{sub:'Votre solde et vos transactions.',cls:'wallet'},
+    services:{sub:'Tous vos services Starky-AI.',cls:'services'},
+    settings:{sub:'Gérez votre compte et vos préférences.',cls:'settings'}
+  };
+  function updateHeader(n){
+    var h=HEADERS[n]||HEADERS.home;
+    $('dashSub').textContent=h.sub;
+    $('dashHeader').className='dh '+h.cls;
+    var first=(me.name||'').split(/\s+/)[0]||'';
+    if(n==='home'){
+      $('hello').textContent=first?'Bonjour, '+first+' !':'Bonjour !';
+    }else if(n==='wallet'){
+      $('hello').textContent='Mon portefeuille';
+    }else if(n==='services'){
+      $('hello').textContent='Mes services';
+    }else if(n==='settings'){
+      $('hello').textContent='Paramètres';
+    }
+  }
+
+  /* ---------- onglets ---------- */
   function view(n){
     ['home','wallet','services','settings'].forEach(function(v){$('v-'+v).hidden=v!==n});
     document.querySelectorAll('.tab').forEach(function(t){
       var on=t.dataset.v===n;t.classList.toggle('on',on);
       if(on)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
     });
+    updateHeader(n);
     window.scrollTo(0,0);
   }
   document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){view(t.dataset.v)})});
 
-  /* ---------- ouverture des pages Paramètres ---------- */
-  $('openProfile').addEventListener('click',function(){show('profile','fwd')});
+  /* ---------- pages Paramètres ---------- */
+  $('openProfile').addEventListener('click',function(){fillProfile();exitEdit();show('profile','fwd')});
   $('openMsgs').addEventListener('click',function(){if(me.admin)show('msgs','fwd')});
   $('backProfile').addEventListener('click',function(){show('dashboard','back')});
   $('backMsgs').addEventListener('click',function(){show('dashboard','back')});
+
+  /* ---------- édition du profil ---------- */
+  var editing=false;
+  function enterEdit(){
+    editing=true;
+    $('p-name').disabled=false;
+    $('p-phone').disabled=false;
+    $('pwField').hidden=false;
+    $('editToggle').hidden=true;
+    $('pSave').hidden=false;
+    $('pCancel').hidden=false;
+    $('pDel').hidden=true;
+  }
+  function exitEdit(){
+    editing=false;
+    $('p-name').disabled=true;
+    $('p-phone').disabled=true;
+    $('pwField').hidden=true;
+    $('p-pw').value='';
+    $('editToggle').hidden=false;
+    $('pSave').hidden=true;
+    $('pCancel').hidden=true;
+    $('pDel').hidden=false;
+    fillProfile();
+  }
+  $('editToggle').addEventListener('click',enterEdit);
+  $('pCancel').addEventListener('click',exitEdit);
 
   /* ---------- portefeuille ---------- */
   var STAT={successful:'Réussi',failed:'Échoué',cancelled:'Annulé',canceled:'Annulé',expired:'Expiré',rejected:'Refusé',declined:'Refusé',refunded:'Remboursé'};
@@ -661,7 +700,7 @@ html,body{min-height:100vh;min-height:100lvh}
   $('bDep').addEventListener('click',function(){act(true)});
   $('bRet').addEventListener('click',function(){act(false)});
 
-  /* ---------- profil ---------- */
+  /* ---------- profil : enregistrement ---------- */
   $('pSave').addEventListener('click',function(){
     var b=this,n=$('p-name').value.trim(),p=$('p-phone').value,pw=$('p-pw').value;
     if(n.length<3)return toast('Entrez votre nom et prénom.');
@@ -672,9 +711,8 @@ html,body{min-height:100vh;min-height:100lvh}
     token().then(function(t){return sb('/auth/v1/user',{m:'PUT',tok:t,b:body})}).then(function(){
       me.name=n;me.phone=p;$('p-pw').value='';
       var f=n.split(/\s+/)[0];$('hello').textContent='Bonjour, '+f+' !';$('avatar').textContent=f.charAt(0).toUpperCase();
-      $('settingsAvatar').textContent=f.charAt(0).toUpperCase();
-      $('settingsName').textContent=n;$('settingsEmail').textContent=me.email;
       toast('Profil mis à jour.');
+      exitEdit();
     }).catch(function(e){toast(e.message)}).then(function(){load(b,false,'Enregistrer')});
   });
   $('pOut').addEventListener('click',function(){
@@ -684,7 +722,7 @@ html,body{min-height:100vh;min-height:100lvh}
     refresh();lrefresh();show('home','back');
   });
 
-  /* ---------- vérification d'un paiement ---------- */
+  /* ---------- vérification paiement ---------- */
   var wt,rt=null,tk=0,payRef=null;
   function pay(ref,dep){
     payRef=ref;
@@ -713,7 +751,7 @@ html,body{min-height:100vh;min-height:100lvh}
     loadTx(true);
   }
 
-  /* ---------- historique auto ---------- */
+  /* ---------- timers ---------- */
   function startTimers(){
     clearInterval(rt);tk=0;
     rt=setInterval(function(){
