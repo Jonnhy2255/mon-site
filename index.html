@@ -182,11 +182,12 @@ select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;backgroun
 .fi input:disabled{color:var(--muted);background:none}
 
 
-/* Paramètres, vérification de paiement, démarrage */
+/* Paramètres : sections séparées dans des onglets horizontaux */
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rbtn{height:34px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:700}
-.seg{display:flex;gap:8px}.seg .chip{flex:1;height:40px;border-radius:20px;font-size:14px;font-weight:700}
-.seg .chip.on,.seg .chip.on:hover:not(:disabled){background:var(--green);color:#fff}
+.settings-intro{padding:2px 2px 0}.settings-eyebrow{margin:0 0 5px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.settings-intro h2{margin:0;font-size:23px;letter-spacing:-.5px}.settings-intro p:last-child{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+.settings-tabs{display:flex;align-items:stretch;gap:0;background:#E6F3EB;border:1px solid #CBE0D2;border-radius:16px;padding:4px;width:100%}.settings-tab{min-width:0;flex:1;height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:800 14px 'Plus Jakarta Sans',sans-serif;transition:background-color .2s,color .2s,box-shadow .2s,transform .15s}.settings-tab:not([hidden]):hover{color:var(--green)}.settings-tab[aria-selected="true"]{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(16,35,26,.12)}.settings-tab:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.settings-panel{animation:rise .28s ease both}.settings-panel[hidden]{display:none!important}.settings-signout{margin-top:2px!important}.settings-panel .section-title{margin:0 0 2px;font-size:17px}.settings-panel .section-copy{margin:0 0 4px;font-size:13px;line-height:1.45;color:var(--muted)}
 .fi textarea{border:0;outline:0;padding:0;font:600 15px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:none;width:100%;resize:none}
 .btn.danger:not(:disabled){background:var(--err);color:#fff;box-shadow:none}
 .vs{width:84px;height:84px;margin:6px auto 14px;position:relative}
@@ -278,7 +279,11 @@ html,body{min-height:100vh;min-height:100lvh}
   </header>
   <div class="dbody">
     <section class="view" id="v-home">
-      <div class="acts"><button class="btn green" id="bDep2">Déposer</button><button class="btn yellow" id="bRet2">Retirer</button></div>
+      <div class="empty">
+        <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></div>
+        <h2>Bienvenue sur STARKY-ECO</h2>
+        <p>Retrouvez votre solde et vos opérations dans l’onglet <b>Portefeuille</b>. Vos informations personnelles sont dans <b>Paramètres</b>.</p>
+      </div>
       <div class="info"><b>Un seul compte Starky-AI</b>Votre compte STARKY-ECO fonctionne avec tous les produits Starky-AI.</div>
     </section>
     <section class="view" id="v-wallet" hidden>
@@ -289,8 +294,18 @@ html,body{min-height:100vh;min-height:100lvh}
       <p class="nempty" id="txe">Aucune transaction pour le moment.</p>
     </section>
     <section class="view" id="v-settings" hidden>
-      <div class="seg"><button class="chip on" id="segP">Profil</button><button class="chip" id="segM" hidden>Messages</button></div>
-      <div class="card2" id="s-profile">
+      <div class="settings-intro">
+        <p class="settings-eyebrow">Mon compte</p>
+        <h2>Paramètres</h2>
+        <p>Choisissez une section pour afficher uniquement son contenu.</p>
+      </div>
+      <div class="settings-tabs" role="tablist" aria-label="Sections des paramètres">
+        <button class="settings-tab" id="segP" type="button" role="tab" aria-selected="true" aria-controls="s-profile">Profil</button>
+        <button class="settings-tab" id="segM" type="button" role="tab" aria-selected="false" aria-controls="s-msgs" hidden>Messages</button>
+      </div>
+      <section class="card2 settings-panel" id="s-profile" role="tabpanel" aria-labelledby="segP" tabindex="0">
+        <h3 class="section-title">Mon profil</h3>
+        <p class="section-copy">Mettez à jour vos informations de connexion et de paiement.</p>
         <div class="field"><div class="fi"><label for="p-name">Nom et prénom</label><input id="p-name" type="text" autocomplete="name"></div></div>
         <div class="field"><div class="fi"><label for="p-email">Adresse email (identifiant de connexion)</label><input id="p-email" type="email" disabled></div></div>
         <div><div class="field"><div class="fi"><label for="p-phone">Numéro de téléphone</label><div class="prow"><span class="pre">+225</span><input id="p-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div></div></div><p class="note">Ce numéro est utilisé pour vos transactions : dépôts et retraits.</p></div>
@@ -298,17 +313,19 @@ html,body{min-height:100vh;min-height:100lvh}
         <button class="btn green" id="pSave">Enregistrer</button>
         <button class="btn ghost" id="pDel" style="background:#fff;color:var(--err);border-color:var(--err)">Supprimer mon compte</button>
         <p class="note" style="text-align:center">Un seul compte pour tous les produits Starky-AI.</p>
-      </div>
-      <div class="card2" id="s-msgs" hidden>
-        <p class="note" style="margin:0">Ce message s’affichera dans les notifications de tous les utilisateurs.</p>
+      </section>
+      <section class="card2 settings-panel" id="s-msgs" role="tabpanel" aria-labelledby="segM" tabindex="0" hidden>
+        <h3 class="section-title">Messages aux utilisateurs</h3>
+        <p class="section-copy">Cette section est réservée aux administrateurs.</p>
+        <p class="note" style="margin:0">Le message sera affiché dans les notifications de tous les utilisateurs.</p>
         <div class="field"><div class="fi"><label for="m-title">Titre (facultatif)</label><input id="m-title" type="text" maxlength="100"></div></div>
         <div class="field"><div class="fi"><label for="m-body">Message</label><textarea id="m-body" rows="3" maxlength="1000"></textarea></div></div>
         <div class="field"><div class="fi"><label for="m-dur">Durée d’affichage</label><select id="m-dur"><option value="1">1 heure</option><option value="24" selected>24 heures</option><option value="168">7 jours</option><option value="0">Sans limite</option></select></div></div>
         <button class="btn green" id="mSend">Envoyer à tous</button>
         <h2 class="h2">Messages en ligne</h2>
         <ul class="txl" id="mlist"></ul>
-      </div>
-      <button class="btn ghost" id="pOut" style="background:#fff;color:var(--err);border-color:var(--err)">Se déconnecter</button>
+      </section>
+      <button class="btn ghost settings-signout" id="pOut" style="background:#fff;color:var(--err);border-color:var(--err)">Se déconnecter</button>
     </section>
   </div>
   <nav class="tabs" aria-label="Navigation">
@@ -605,8 +622,6 @@ html,body{min-height:100vh;min-height:100lvh}
   }
   $('bDep').addEventListener('click',function(){act(true)});
   $('bRet').addEventListener('click',function(){act(false)});
-  $('bDep2').addEventListener('click',function(){act(true)});
-  $('bRet2').addEventListener('click',function(){act(false)});
   /* ---------- profil ---------- */
   $('pSave').addEventListener('click',function(){
     var b=this,n=$('p-name').value.trim(),p=$('p-phone').value,pw=$('p-pw').value;
@@ -688,14 +703,27 @@ html,body{min-height:100vh;min-height:100lvh}
   }
   function markSeen(){seen=notifs.map(function(n){return n.id});try{localStorage.setItem('starky_seen',JSON.stringify(seen))}catch(e){}renderNotifs()}
 
-  /* ---------- paramètres : onglets Profil / Messages (admin) ---------- */
-  function seg(p){$('s-profile').hidden=p!=='profile';$('s-msgs').hidden=p!=='msgs';$('segP').classList.toggle('on',p==='profile');$('segM').classList.toggle('on',p==='msgs');if(p==='msgs')loadAdminMsgs()}
+  /* ---------- paramètres : onglets horizontaux Profil / Messages (admin) ---------- */
+  function seg(p){
+    var profile=p==='profile',profileTab=$('segP'),messagesTab=$('segM');
+    $('s-profile').hidden=!profile;$('s-msgs').hidden=profile;
+    profileTab.setAttribute('aria-selected',String(profile));messagesTab.setAttribute('aria-selected',String(!profile));
+    profileTab.tabIndex=profile?0:-1;messagesTab.tabIndex=profile?-1:0;
+    if(!profile)loadAdminMsgs();
+  }
   $('segP').addEventListener('click',function(){seg('profile')});
-  $('segM').addEventListener('click',function(){seg('msgs')});
+  $('segM').addEventListener('click',function(){if(me.admin)seg('msgs')});
+  document.querySelector('.settings-tabs').addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    var tabs=Array.prototype.filter.call(this.querySelectorAll('[role="tab"]'),function(tab){return !tab.hidden});
+    if(tabs.length<2)return;
+    var i=tabs.indexOf(document.activeElement);if(i<0)return;
+    e.preventDefault();var next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];next.click();next.focus();
+  });
   function checkAdmin(){
     return token().then(function(t){return sb('/rest/v1/admins?select=user_id',{tok:t})}).then(function(r){
-      me.admin=Array.isArray(r)&&r.length>0;$('segM').hidden=!me.admin;
-    }).catch(function(){me.admin=false;$('segM').hidden=true});
+      me.admin=Array.isArray(r)&&r.length>0;$('segM').hidden=!me.admin;if(!me.admin)seg('profile');
+    }).catch(function(){me.admin=false;$('segM').hidden=true;seg('profile')});
   }
 
   /* ---------- admin : envoyer / supprimer un message pour tous ---------- */
