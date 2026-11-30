@@ -276,7 +276,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
 <main class="screen dash" id="dashboard" hidden>
   <header class="dh" id="dashHeader">
     <button class="av" id="avatarBtn" aria-label="Ouvrir mon profil"><span id="avatar">K</span></button>
-    <div class="who"><b id="hello">Bonjour !</b><small id="dashSub">Bienvenue sur STARKY-ECO.</small><span class="premium" id="hBadge" hidden>★ Premium</span></div>
+    <div class="who"><b id="hello">Bonjour !</b><small id="dashSub">Bienvenue sur STARKY-ECO.</small></div>
     <button class="chip bell" id="bell" aria-label="Notifications" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span class="dot" id="bellDot" hidden></span></button>
   </header>
   <div class="dbody">
@@ -846,7 +846,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
     $('sportState').textContent=on?'★ Premium':'S’abonner';
     $('sportState').className='service-state'+(on?' premium':'');
     $('sportSub').textContent=me.admin?'Accès administrateur · illimité':on?(PD[sub.plan]||{n:sub.plan}).n+' · expire le '+dt(sub.ends_at):'Pronostics, surebets et combinés premium.';
-    $('hBadge').hidden=!on;
+    
   }
   function loadSub(){
     return token().then(function(t){return sb('/rest/v1/subscriptions?select=plan,ends_at&limit=1',{tok:t})})
