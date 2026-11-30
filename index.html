@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <script>
 /* À REMPLIR : clé PUBLIQUE sb_publishable_... (jamais la clé secrète) et adresse de votre Worker Cloudflare */
-window.STARKY={SUPABASE_URL:'https://gjedxnrekexcraulupkw.supabase.co',SUPABASE_KEY:'sb_publishable_yzKdWhyu-XkR6HKCdVKf8A_11gwGoSj',BRIDGE:'https://starky.billionsjonnhy.workers.dev'};
+window.STARKY={SUPABASE_URL:'https://gjedxnrekexcraulupkw.supabase.co',SUPABASE_KEY:'COLLEZ_ICI_VOTRE_CLE_SB_PUBLISHABLE',BRIDGE:'https://COLLEZ_ICI_ADRESSE_DU_WORKER.workers.dev'};
 </script>
 <style>
 :root{--page:#E8EFEA;--ink:#10231A;--muted:#4A5D53;--line:#D5E0DA;--green:#0F6B3A;--deep:#0B4D2B;--soft:#E6F3EB;--yellow:#F5B82E;--lime:#7ED957;--err:#B3261E}
@@ -401,7 +401,7 @@ html,body{min-height:100vh;min-height:100lvh}
 
 
   /* ---------- Supabase Auth (appels REST, sans bibliothèque) ---------- */
-  var S=window.STARKY||{},SK='starky_session',sess=null,me={},tx=[],tt,wt;
+  var S=window.STARKY||{},BR=String((window.STARKY||{}).BRIDGE||'').replace(/\/+$/,''),SK='starky_session',sess=null,me={},tx=[],tt,wt;
   try{sess=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
   function save(v){sess=v;try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}}
   function toSess(d){return{access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)}}
@@ -452,7 +452,7 @@ html,body{min-height:100vh;min-height:100lvh}
   refresh();
   $('submit').addEventListener('click',function(){
     var b=this;load(b,true);
-    sb('/auth/v1/signup',{m:'POST',b:{email:$('email').value.trim().toLowerCase(),password:$('pw').value,data:{full_name:$('name').value.trim(),phone:$('phone').value}}})
+    sb('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',b:{email:$('email').value.trim().toLowerCase(),password:$('pw').value,data:{full_name:$('name').value.trim(),phone:$('phone').value}}})
       .then(function(d){
         if(d.access_token){save(toSess(d));return enter()}
         toast('Compte créé. Confirmez votre email, puis connectez-vous.');show('login','fwd');
@@ -495,6 +495,12 @@ html,body{min-height:100vh;min-height:100lvh}
       return loadTx();
     });
   }
+  (function(){
+    var h=location.hash.slice(1);if(!/access_token=|error=/.test(h))return;
+    var p=new URLSearchParams(h);history.replaceState(null,'',location.pathname+location.search);
+    if(p.get('error')){setTimeout(function(){toast('Lien invalide ou expiré. Connectez-vous, ou recréez votre compte.')},400);return}
+    save({access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_at:Math.floor(Date.now()/1000)+(+p.get('expires_in')||3600)});
+  })();
   if(sess) token().then(enter).catch(function(){});
 
   /* ---------- onglets : Accueil / Portefeuille / Profil ---------- */
@@ -567,9 +573,9 @@ html,body{min-height:100vh;min-height:100lvh}
         $('aerr').textContent='';load(btn,true);
         var body={operator:$('aop').value,amount:amt};
         if(dep){var n=me.name.split(/\s+/);body.phone=me.phone;body.otp=$('aotp').value.trim();body.first_name=n[0];body.last_name=n.slice(1).join(' ')||n[0]}
-        token().then(function(t){return call(S.BRIDGE+(dep?'/api/collect':'/api/withdraw'),{m:'POST',tok:t,b:body})})
+        token().then(function(t){return call(BR+(dep?'/api/collect':'/api/withdraw'),{m:'POST',tok:t,b:body})})
           .then(function(r){$('sheet').hidden=true;toast(dep?'Validez le paiement sur votre téléphone.':'Retrait en cours de traitement.');if(r.reference)watch(r.reference)})
-          .catch(function(e){$('aerr').textContent=e.status===404?'Les retraits ne sont pas encore activés.':e.message;load(btn,false,'Confirmer')});
+          .catch(function(e){$('aerr').textContent=!e.status?'Serveur de paiement injoignable. Vérifiez l’adresse BRIDGE de la page.':(!dep&&e.status===404)?'Les retraits ne sont pas encore activés.':e.message+' ('+e.status+')';load(btn,false,'Confirmer')});
       });
     },'Annuler');
   }
@@ -580,7 +586,7 @@ html,body{min-height:100vh;min-height:100lvh}
     clearInterval(wt);var n=0;
     wt=setInterval(function(){
       n++;
-      token().then(function(t){return call(S.BRIDGE+'/api/transactions/'+encodeURIComponent(ref),{tok:t})}).then(function(r){
+      token().then(function(t){return call(BR+'/api/transactions/'+encodeURIComponent(ref),{tok:t})}).then(function(r){
         var d=r.data||{};
         if(d.finalized){clearInterval(wt);loadTx();toast('Transaction : '+(STAT[d.status]||d.status).toLowerCase()+'.')}
       }).catch(function(){});
