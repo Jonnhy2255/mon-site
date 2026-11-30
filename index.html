@@ -840,12 +840,12 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
   var curBal=0,sub=null;
   var PD={daily:{n:'Journalier',d:'Pronostics et pronostics premium. Sans surebets.'},weekly:{n:'Hebdomadaire',d:'Journalier + surebets.'},monthly:{n:'Mensuel',d:'Hebdomadaire + combinés premium.'},yearly:{n:'Annuel',d:'Comme le mensuel, au meilleur prix.'}};
   var DEF=[{code:'daily',price:750,days:1},{code:'weekly',price:2000,days:7},{code:'monthly',price:6000,days:30},{code:'yearly',price:50000,days:365}];
-  function subOn(){return !!sub&&new Date(sub.ends_at)>new Date()}
+  function subOn(){return !!me.admin||(!!sub&&new Date(sub.ends_at)>new Date())}
   function renderSub(){
     var on=subOn();
     $('sportState').textContent=on?'★ Premium':'S’abonner';
     $('sportState').className='service-state'+(on?' premium':'');
-    $('sportSub').textContent=on?(PD[sub.plan]||{n:sub.plan}).n+' · expire le '+dt(sub.ends_at):'Pronostics, surebets et combinés premium.';
+    $('sportSub').textContent=me.admin?'Accès administrateur · illimité':on?(PD[sub.plan]||{n:sub.plan}).n+' · expire le '+dt(sub.ends_at):'Pronostics, surebets et combinés premium.';
     $('hBadge').hidden=!on;
   }
   function loadSub(){
@@ -853,6 +853,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
       .then(function(r){sub=Array.isArray(r)&&r[0]||null;renderSub()}).catch(function(){});
   }
   function openSports(){
+    if(me.admin){toast('Administrateur : accès à Starky-Sports sans abonnement.');return}
     token().then(function(t){return sb('/rest/v1/plans?select=code,price,days&order=price.asc',{tok:t})}).catch(function(){return[]}).then(function(r){
       var L=Array.isArray(r)&&r.length?r:DEF,pick=L[0].code;
       sheet('Starky-Sports · Abonnement',function(b){
@@ -913,7 +914,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
   /* ---------- admin ---------- */
   function checkAdmin(){
     return token().then(function(t){return sb('/rest/v1/admins?select=user_id',{tok:t})}).then(function(r){
-      me.admin=Array.isArray(r)&&r.length>0;
+      me.admin=Array.isArray(r)&&r.length>0;renderSub();
       $('openMsgs').hidden=!me.admin;
       $('bRet').hidden=!me.admin;
       $('walletActs').classList.toggle('one',!me.admin);
