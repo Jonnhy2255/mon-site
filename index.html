@@ -181,6 +181,26 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:
 select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;background:none;color:var(--ink);width:100%}
 .fi input:disabled{color:var(--muted);background:none}
 
+
+/* Paramètres, vérification de paiement, démarrage */
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rbtn{height:34px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:700}
+.seg{display:flex;gap:8px}.seg .chip{flex:1;height:40px;border-radius:20px;font-size:14px;font-weight:700}
+.seg .chip.on,.seg .chip.on:hover:not(:disabled){background:var(--green);color:#fff}
+.fi textarea{border:0;outline:0;padding:0;font:600 15px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:none;width:100%;resize:none}
+.btn.danger:not(:disabled){background:var(--err);color:#fff;box-shadow:none}
+.vs{width:84px;height:84px;margin:6px auto 14px;position:relative}
+.vspin{position:absolute;inset:0;border-radius:50%;border:6px solid var(--soft);border-top-color:var(--green);animation:spin .9s linear infinite}
+.vs svg{position:absolute;inset:0;width:100%;height:100%}
+.vs circle,.vs path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:252;stroke-dashoffset:252;animation:draw .55s ease forwards}
+.vs path{stroke-dasharray:80;stroke-dashoffset:80;animation-delay:.45s;animation-duration:.4s}
+.vs.ok circle,.vs.ok path{stroke:var(--green)}.vs.ko circle,.vs.ko path{stroke:var(--err)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.vt{margin:0;text-align:center;font-weight:800;font-size:17px}
+.boot{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:linear-gradient(180deg,#0B4D2B,#138A47);color:#fff;font-weight:700;transition:opacity .4s}
+.boot.off{opacity:0;pointer-events:none}.boot img{width:96px;height:96px;object-fit:contain}.boot p{margin:0}
+.boot .vspin{position:static;width:42px;height:42px;border-color:rgba(255,255,255,.25);border-top-color:var(--yellow)}
+
 /* Connexion + notifications */
 .forgot{align-self:flex-end;margin:10px 4px 0;background:none;border:0;color:var(--green);font-weight:700;font-size:13px;padding:8px 4px}
 .fbar{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:14px 20px 4px}
@@ -254,36 +274,47 @@ html,body{min-height:100vh;min-height:100lvh}
   <header class="dh">
     <span class="av" id="avatar">K</span>
     <div class="who"><b id="hello">Bonjour !</b><small>Bienvenue sur STARKY-ECO.</small></div>
-    <button class="chip bell" id="bell" aria-label="Notifications (1 non lue)" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span class="dot"></span></button>
+    <button class="chip bell" id="bell" aria-label="Notifications" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span class="dot" id="bellDot" hidden></span></button>
   </header>
   <div class="dbody">
     <section class="view" id="v-home">
-      <button class="bal" id="goWallet"><span>Solde disponible</span><b class="amt" data-bal>0 FCFA</b><small>Ouvrir mon portefeuille</small></button>
+      <div class="acts"><button class="btn green" id="bDep2">Déposer</button><button class="btn yellow" id="bRet2">Retirer</button></div>
       <div class="info"><b>Un seul compte Starky-AI</b>Votre compte STARKY-ECO fonctionne avec tous les produits Starky-AI.</div>
     </section>
     <section class="view" id="v-wallet" hidden>
       <div class="bal"><span>Solde disponible</span><b class="amt" data-bal>0 FCFA</b></div>
       <div class="acts"><button class="btn green" id="bDep">Déposer</button><button class="btn yellow" id="bRet">Retirer</button></div>
-      <h2 class="h2">Historique</h2>
+      <div class="hrow"><h2 class="h2">Historique</h2><button class="chip rbtn" id="bRef">Actualiser</button></div>
       <ul class="txl" id="txl"></ul>
       <p class="nempty" id="txe">Aucune transaction pour le moment.</p>
     </section>
-    <section class="view" id="v-profile" hidden>
-      <div class="card2">
+    <section class="view" id="v-settings" hidden>
+      <div class="seg"><button class="chip on" id="segP">Profil</button><button class="chip" id="segM" hidden>Messages</button></div>
+      <div class="card2" id="s-profile">
         <div class="field"><div class="fi"><label for="p-name">Nom et prénom</label><input id="p-name" type="text" autocomplete="name"></div></div>
         <div class="field"><div class="fi"><label for="p-email">Adresse email (identifiant de connexion)</label><input id="p-email" type="email" disabled></div></div>
         <div><div class="field"><div class="fi"><label for="p-phone">Numéro de téléphone</label><div class="prow"><span class="pre">+225</span><input id="p-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div></div></div><p class="note">Ce numéro est utilisé pour vos transactions : dépôts et retraits.</p></div>
         <div class="field"><div class="fi"><label for="p-pw">Nouveau mot de passe (facultatif)</label><input id="p-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"></div></div>
         <button class="btn green" id="pSave">Enregistrer</button>
+        <button class="btn ghost" id="pDel" style="background:#fff;color:var(--err);border-color:var(--err)">Supprimer mon compte</button>
+        <p class="note" style="text-align:center">Un seul compte pour tous les produits Starky-AI.</p>
+      </div>
+      <div class="card2" id="s-msgs" hidden>
+        <p class="note" style="margin:0">Ce message s’affichera dans les notifications de tous les utilisateurs.</p>
+        <div class="field"><div class="fi"><label for="m-title">Titre (facultatif)</label><input id="m-title" type="text" maxlength="100"></div></div>
+        <div class="field"><div class="fi"><label for="m-body">Message</label><textarea id="m-body" rows="3" maxlength="1000"></textarea></div></div>
+        <div class="field"><div class="fi"><label for="m-dur">Durée d’affichage</label><select id="m-dur"><option value="1">1 heure</option><option value="24" selected>24 heures</option><option value="168">7 jours</option><option value="0">Sans limite</option></select></div></div>
+        <button class="btn green" id="mSend">Envoyer à tous</button>
+        <h2 class="h2">Messages en ligne</h2>
+        <ul class="txl" id="mlist"></ul>
       </div>
       <button class="btn ghost" id="pOut" style="background:#fff;color:var(--err);border-color:var(--err)">Se déconnecter</button>
-      <p class="note" style="text-align:center">Un seul compte pour tous les produits Starky-AI.</p>
     </section>
   </div>
   <nav class="tabs" aria-label="Navigation">
     <button class="tab on" data-v="home" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Accueil</button>
     <button class="tab" data-v="wallet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h.01M3 10h18"/></svg>Portefeuille</button>
-    <button class="tab" data-v="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</button>
+    <button class="tab" data-v="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Paramètres</button>
   </nav>
 </main>
 
@@ -304,18 +335,14 @@ html,body{min-height:100vh;min-height:100lvh}
 
 <main class="screen page" id="notifs" hidden>
   <header class="bar"><button class="chip back" id="backNotifs" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>Notifications</h1></header>
-  <div class="fbar" role="group" aria-label="Filtrer les notifications">
-    <button class="chip fchip on" data-f="all" aria-pressed="true">Toutes</button>
-    <button class="chip fchip" data-f="sys" aria-pressed="false">Système</button>
-  </div>
   <ul class="nlist" id="nlist">
-    <li class="nitem unread" data-cat="sys"><span class="nic greenc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h.01M3 10h18"/></svg></span><div class="nt"><b>Bienvenue sur STARKY-ECO</b>Votre portefeuille est prêt : déposez de l’argent pour commencer.<time>À l’instant</time></div><span class="udot"></span></li>
   </ul>
-  <p class="nempty" id="nempty" hidden>Aucune notification dans cette catégorie.</p>
+  <p class="nempty" id="nempty" hidden>Aucun message pour le moment.</p>
 </main>
 
 </div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle"><div class="sb"><h2 id="sTitle"></h2><div id="sBody"></div><button class="btn green" id="sClose">Fermer</button></div></div>
+<div class="boot" id="boot" role="status" aria-live="polite"><img src="icons/icon-512.png" alt="" width="96" height="96"><span class="vspin"></span><p>Vérification de votre session…</p></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -379,13 +406,9 @@ html,body{min-height:100vh;min-height:100lvh}
   });
 
   /* ---------- notifications ---------- */
-  $('bell').addEventListener('click',function(){
-    var d=this.querySelector('.dot'); if(d) d.remove();
-    this.setAttribute('aria-label','Notifications');
-    show('notifs','fwd');
-  });
+  $('bell').addEventListener('click',function(){show('notifs','fwd')});
   $('backNotifs').addEventListener('click',function(){
-    document.querySelectorAll('.nitem.unread').forEach(function(n){n.classList.remove('unread')});
+    markSeen();
     show('dashboard','back');
   });
   document.querySelectorAll('.fchip').forEach(function(c){
@@ -491,8 +514,8 @@ html,body{min-height:100vh;min-height:100lvh}
       $('hello').textContent=first?'Bonjour, '+first+' !':'Bonjour !';
       $('avatar').textContent=(first||me.email||'S').charAt(0).toUpperCase();
       $('p-name').value=me.name;$('p-email').value=me.email||'';$('p-phone').value=me.phone;
-      view('home');show('dashboard','fwd');
-      return loadTx();
+      view('home');show('dashboard','fwd');startTimers();
+      return Promise.all([loadTx(true),loadNotifs(),checkAdmin()]);
     });
   }
   (function(){
@@ -501,11 +524,13 @@ html,body{min-height:100vh;min-height:100lvh}
     if(p.get('error')){setTimeout(function(){toast('Lien invalide ou expiré. Connectez-vous, ou recréez votre compte.')},400);return}
     save({access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_at:Math.floor(Date.now()/1000)+(+p.get('expires_in')||3600)});
   })();
-  if(sess) token().then(enter).catch(function(){});
+  var t0=Date.now();
+  function bootDone(){setTimeout(function(){var b=$('boot');b.classList.add('off');setTimeout(function(){b.remove()},450)},Math.max(0,800-(Date.now()-t0)))}
+  if(sess) token().then(enter).catch(function(){}).then(bootDone); else bootDone();
 
   /* ---------- onglets : Accueil / Portefeuille / Profil ---------- */
   function view(n){
-    ['home','wallet','profile'].forEach(function(v){$('v-'+v).hidden=v!==n});
+    ['home','wallet','settings'].forEach(function(v){$('v-'+v).hidden=v!==n});
     document.querySelectorAll('.tab').forEach(function(t){
       var on=t.dataset.v===n;t.classList.toggle('on',on);
       if(on)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
@@ -513,17 +538,16 @@ html,body{min-height:100vh;min-height:100lvh}
     window.scrollTo(0,0);
   }
   document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){view(t.dataset.v)})});
-  $('goWallet').addEventListener('click',function(){view('wallet')});
 
   /* ---------- portefeuille : solde en haut, historique en bas ---------- */
   var STAT={successful:'Réussi',failed:'Échoué',cancelled:'Annulé',canceled:'Annulé',expired:'Expiré',rejected:'Refusé',declined:'Refusé',refunded:'Remboursé'};
   var TYPE={collect:'Dépôt',payout:'Retrait'};
   function dt(v){var d=v?new Date(v):null;return d&&!isNaN(d)?d.toLocaleString('fr-FR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—'}
-  function loadTx(){
+  function loadTx(q){
     return token().then(function(t){
       return sb('/rest/v1/payment_history?select=reference,type,status,amount,operator,phone,launched_at,finalized_at&order=finalized_at.desc&limit=100',{tok:t});
     }).then(function(r){tx=Array.isArray(r)?r:[];render()})
-      .catch(function(e){toast('Historique indisponible : '+e.message)});
+      .catch(function(e){if(!q)toast('Historique indisponible : '+e.message)});
   }
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function render(){
@@ -574,26 +598,15 @@ html,body{min-height:100vh;min-height:100lvh}
         var body={operator:$('aop').value,amount:amt};
         if(dep){var n=me.name.split(/\s+/);body.phone=me.phone;body.otp=$('aotp').value.trim();body.first_name=n[0];body.last_name=n.slice(1).join(' ')||n[0]}
         token().then(function(t){return call(BR+(dep?'/api/collect':'/api/withdraw'),{m:'POST',tok:t,b:body})})
-          .then(function(r){$('sheet').hidden=true;toast(dep?'Validez le paiement sur votre téléphone.':'Retrait en cours de traitement.');if(r.reference)watch(r.reference)})
+          .then(function(r){if(r.reference)pay(r.reference,dep);else{$('sheet').hidden=true;toast('Demande envoyée.')}})
           .catch(function(e){$('aerr').textContent=!e.status?'Serveur de paiement injoignable. Vérifiez l’adresse BRIDGE de la page.':(!dep&&e.status===404)?'Les retraits ne sont pas encore activés.':e.message+' ('+e.status+')';load(btn,false,'Confirmer')});
       });
     },'Annuler');
   }
   $('bDep').addEventListener('click',function(){act(true)});
   $('bRet').addEventListener('click',function(){act(false)});
-  /* le serveur vérifie le statut toutes les 5 s ; l'écran se met à jour dès que c'est final */
-  function watch(ref){
-    clearInterval(wt);var n=0;
-    wt=setInterval(function(){
-      n++;
-      token().then(function(t){return call(BR+'/api/transactions/'+encodeURIComponent(ref),{tok:t})}).then(function(r){
-        var d=r.data||{};
-        if(d.finalized){clearInterval(wt);loadTx();toast('Transaction : '+(STAT[d.status]||d.status).toLowerCase()+'.')}
-      }).catch(function(){});
-      if(n>=120)clearInterval(wt);
-    },5000);
-  }
-
+  $('bDep2').addEventListener('click',function(){act(true)});
+  $('bRet2').addEventListener('click',function(){act(false)});
   /* ---------- profil ---------- */
   $('pSave').addEventListener('click',function(){
     var b=this,n=$('p-name').value.trim(),p=$('p-phone').value,pw=$('p-pw').value;
@@ -609,10 +622,126 @@ html,body{min-height:100vh;min-height:100lvh}
     }).catch(function(e){toast(e.message)}).then(function(){load(b,false,'Enregistrer')});
   });
   $('pOut').addEventListener('click',function(){
-    var t=sess&&sess.access_token;save(null);me={};tx=[];clearInterval(wt);
+    var t=sess&&sess.access_token;save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('segM').hidden=true;
     if(t)call(S.SUPABASE_URL+'/auth/v1/logout',{m:'POST',k:1,tok:t}).catch(function(){});
     ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});
     refresh();lrefresh();show('home','back');
+  });
+
+  /* ---------- vérification d'un paiement en temps réel ---------- */
+  var wt,rt=null,tk=0,payRef=null;
+  function pay(ref,dep){
+    payRef=ref;
+    sheet(dep?'Vérification du dépôt':'Vérification du retrait',function(b){
+      b.innerHTML='<div class="vs" id="vs"><span class="vspin"></span></div><p class="vt" id="vt">Vérification en cours…</p><p class="note" id="vn" style="text-align:center"></p>';
+      $('vn').textContent=dep?'Validez le paiement sur votre téléphone (+225 '+me.phone+').':'Traitement du retrait en cours.';
+    },'Fermer');
+    clearInterval(wt);var n=0;
+    function poll(){
+      n++;
+      token().then(function(t){return call(BR+'/api/transactions/'+encodeURIComponent(ref),{tok:t})}).then(function(r){
+        var d=r.data||{};if(d.finalized){clearInterval(wt);result(d.status)}
+      }).catch(function(){});
+      if(n>=60){clearInterval(wt);if($('vt')&&payRef===ref)$('vt').textContent='Toujours en attente…',$('vn').textContent='Le résultat apparaîtra dans votre historique.'}
+    }
+    wt=setInterval(poll,3000);poll();
+  }
+  function result(st){
+    var ok=st==='successful',lab=STAT[st]||st;
+    if(!$('sheet').hidden&&$('vs')){
+      var v=$('vs');v.className='vs '+(ok?'ok':'ko');
+      v.innerHTML='<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="39"/><path d="'+(ok?'M26 44l12 12 22-26':'M30 30l24 24M54 30l-24 24')+'"/></svg>';
+      $('vt').textContent=ok?'Paiement réussi':'Paiement '+lab.toLowerCase();
+      $('vn').textContent=ok?'Votre portefeuille est à jour.':'Le paiement n’a pas abouti.';
+    }else toast('Transaction : '+lab.toLowerCase()+'.');
+    loadTx(true);
+  }
+
+  /* ---------- historique : actualisation auto (10 s) + bouton ---------- */
+  function startTimers(){
+    clearInterval(rt);tk=0;
+    rt=setInterval(function(){
+      if(!sess||document.hidden)return;tk++;
+      if(!$('v-wallet').hidden)loadTx(true);
+      if(tk%3===0){loadNotifs();if(me.admin&&!$('s-msgs').hidden)loadAdminMsgs()}
+    },10000);
+  }
+  $('bRef').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Actualisation…';loadTx().then(function(){b.disabled=false;b.textContent='Actualiser'})});
+
+  /* ---------- notifications lues depuis Supabase ---------- */
+  var notifs=[],seen=[];try{seen=JSON.parse(localStorage.getItem('starky_seen')||'[]')}catch(e){}
+  function live(n){return !n.expires_at||new Date(n.expires_at)>new Date()}
+  function loadNotifs(){
+    return token().then(function(t){return sb('/rest/v1/notifications?select=id,title,body,created_at,expires_at&order=created_at.desc&limit=50',{tok:t})})
+      .then(function(r){notifs=(Array.isArray(r)?r:[]).filter(live);renderNotifs()}).catch(function(){});
+  }
+  function renderNotifs(){
+    var ul=$('nlist'),un=0;ul.textContent='';
+    notifs.forEach(function(n){
+      var u=seen.indexOf(n.id)<0;if(u)un++;
+      var li=el('li','nitem'+(u?' unread':'')),t=el('div','nt');
+      t.append(el('b','',n.title||'Message'),document.createTextNode(n.body),el('time','',dt(n.created_at)));
+      li.append(el('span','nic greenc','✉'),t,el('span','udot'));ul.appendChild(li);
+    });
+    $('nempty').hidden=notifs.length>0;$('bellDot').hidden=un===0;
+    $('bell').setAttribute('aria-label',un?'Notifications ('+un+' non lue'+(un>1?'s':'')+')':'Notifications');
+  }
+  function markSeen(){seen=notifs.map(function(n){return n.id});try{localStorage.setItem('starky_seen',JSON.stringify(seen))}catch(e){}renderNotifs()}
+
+  /* ---------- paramètres : onglets Profil / Messages (admin) ---------- */
+  function seg(p){$('s-profile').hidden=p!=='profile';$('s-msgs').hidden=p!=='msgs';$('segP').classList.toggle('on',p==='profile');$('segM').classList.toggle('on',p==='msgs');if(p==='msgs')loadAdminMsgs()}
+  $('segP').addEventListener('click',function(){seg('profile')});
+  $('segM').addEventListener('click',function(){seg('msgs')});
+  function checkAdmin(){
+    return token().then(function(t){return sb('/rest/v1/admins?select=user_id',{tok:t})}).then(function(r){
+      me.admin=Array.isArray(r)&&r.length>0;$('segM').hidden=!me.admin;
+    }).catch(function(){me.admin=false;$('segM').hidden=true});
+  }
+
+  /* ---------- admin : envoyer / supprimer un message pour tous ---------- */
+  function loadAdminMsgs(){
+    token().then(function(t){return sb('/rest/v1/notifications?select=id,title,body,created_at,expires_at&order=created_at.desc&limit=50',{tok:t})}).then(function(r){
+      var ul=$('mlist');ul.textContent='';
+      (Array.isArray(r)?r:[]).forEach(function(n){
+        var li=el('li','tx'),d=el('div','tt'),x=el('button','chip rbtn','Supprimer');
+        d.append(el('b','',n.title||n.body.slice(0,40)),el('small','',live(n)?(n.expires_at?'Expire le '+dt(n.expires_at):'Sans limite'):'Expiré'));
+        x.addEventListener('click',function(){
+          if(!confirm('Supprimer ce message pour tous les utilisateurs ?'))return;
+          token().then(function(t){return sb('/rest/v1/notifications?id=eq.'+encodeURIComponent(n.id),{m:'DELETE',tok:t})})
+            .then(function(){toast('Message supprimé.');loadAdminMsgs();loadNotifs()}).catch(function(e){toast(e.message)});
+        });
+        li.append(d,x);ul.appendChild(li);
+      });
+      if(!ul.children.length)ul.appendChild(el('li','nempty','Aucun message.'));
+    }).catch(function(e){toast(e.message)});
+  }
+  $('mSend').addEventListener('click',function(){
+    var b=this,body=$('m-body').value.trim(),title=$('m-title').value.trim(),h=+$('m-dur').value;
+    if(!body)return toast('Écrivez un message.');
+    load(b,true);
+    token().then(function(t){return sb('/rest/v1/notifications',{m:'POST',tok:t,b:{body:body,title:title||null,expires_at:h?new Date(Date.now()+h*3600000).toISOString():null}})})
+      .then(function(){$('m-body').value='';$('m-title').value='';toast('Message envoyé à tous les utilisateurs.');loadAdminMsgs();loadNotifs()})
+      .catch(function(e){toast(e.message)}).then(function(){load(b,false,'Envoyer à tous')});
+  });
+
+  /* ---------- suppression définitive du compte ---------- */
+  $('pDel').addEventListener('click',function(){
+    sheet('Supprimer mon compte',function(b){
+      b.innerHTML='<p class="note" style="margin:0 0 12px">Cette action est <b>définitive</b> : votre compte et votre accès à tous les produits Starky-AI seront supprimés. L’historique de vos paiements est conservé pour la comptabilité. Votre solde doit être à 0.</p>'
+        +'<div class="field"><div class="fi"><label for="dconf">Tapez SUPPRIMER pour confirmer</label><input id="dconf" type="text" autocomplete="off" autocapitalize="characters"></div></div><p class="msg" id="derr"></p>'
+        +'<button class="btn danger" id="dok" disabled>Supprimer définitivement</button>';
+      $('dconf').addEventListener('input',function(){$('dok').disabled=this.value.trim().toUpperCase()!=='SUPPRIMER'});
+      $('dok').addEventListener('click',function(){
+        var btn=this;load(btn,true);
+        token().then(function(t){return sb('/rest/v1/rpc/delete_my_account',{m:'POST',tok:t,b:{}})}).then(function(){
+          save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('segM').hidden=true;$('sheet').hidden=true;
+          ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});refresh();lrefresh();show('home','back');toast('Votre compte a été supprimé.');
+        }).catch(function(e){
+          $('derr').textContent=/balance_not_zero/.test(e.message)?'Votre solde n’est pas nul : retirez-le avant de supprimer votre compte.':e.message;
+          load(btn,false,'Supprimer définitivement');
+        });
+      });
+    },'Annuler');
   });
 })();
 </script>
