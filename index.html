@@ -16,7 +16,6 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <script>
-/* À REMPLIR : clé PUBLIQUE sb_publishable_... (jamais la clé secrète) et adresse de votre Worker Cloudflare */
 window.STARKY={SUPABASE_URL:'https://gjedxnrekexcraulupkw.supabase.co',SUPABASE_KEY:'sb_publishable_yzKdWhyu-XkR6HKCdVKf8A_11gwGoSj',BRIDGE:'https://starky.billionsjonnhy.workers.dev'};
 </script>
 <style>
@@ -24,14 +23,12 @@ window.STARKY={SUPABASE_URL:'https://gjedxnrekexcraulupkw.supabase.co',SUPABASE_
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0A140F}}
 :root[data-theme="dark"]{--page:#0A140F}
 *,*::before,*::after{box-sizing:border-box}
-/* pas de sélection ni de copie native */
 html,body,*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none;user-drag:none}
 
 body{margin:0;background:var(--page);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center}
 [hidden]{display:none!important}
-/* iOS (PWA) : 100dvh est trop court au lancement -> le fond doit remplir tout l'écran */
 html{background:var(--page)}
 @media (max-width:479px){
 html{background:#fff}
@@ -45,7 +42,6 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .screen{grid-area:1/1;min-width:0;min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column}
 @media (min-width:480px){.screen{min-height:min(844px,calc(100dvh - 32px))}}
 
-/* transitions entre pages */
 @keyframes enterFwd{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
 @keyframes leaveFwd{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-48px)}}
 @keyframes enterBack{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
@@ -58,7 +54,6 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
-/* boutons : base, appui, ondulation */
 .btn,.chip{position:relative;overflow:hidden;transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,opacity .2s ease}
 .btn:hover:not(:disabled),.chip:hover:not(:disabled){transform:translateY(-2px)}
 .btn:active:not(:disabled),.chip:active:not(:disabled){transform:scale(.95)}
@@ -72,12 +67,10 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .btn.ghost{background:var(--deep);color:#fff;border:2px solid #fff;font-weight:700}
 .btn.green{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(15,107,58,.3)}
 .btn:disabled{background:#DCE5E0;color:#5B6B63;box-shadow:none;cursor:not-allowed}
-/* style "bouton retour" partagé */
 .chip{border:0;background:var(--soft);color:var(--green);display:flex;align-items:center;justify-content:center}
 .chip:hover:not(:disabled){background:#D5EBDD}
 .back{width:44px;height:44px;border-radius:50%}
 
-/* Accueil */
 #home{background:linear-gradient(180deg,#0B4D2B 0%,#0F6B3A 70%,#138A47 100%);color:#fff;align-items:center;padding:calc(72px + env(safe-area-inset-top,0px)) 28px calc(56px + env(safe-area-inset-bottom,0px));overflow:hidden}
 @media (max-height:700px){#home{padding-top:calc(36px + env(safe-area-inset-top,0px))}#home .logo{width:80px;height:80px}#home h1{margin-top:10px}.pitch{margin-top:18px}.feats{margin-top:18px}.cta{padding-top:20px}}
 #home .logo{display:block;width:104px;height:104px;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:none;animation:none;pointer-events:none;-webkit-user-drag:none}
@@ -91,7 +84,6 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .wave{position:absolute;left:0;bottom:0;width:100%;height:120px}
 .cta{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;padding-top:32px}
 
-/* Pages avec en-tête */
 .page{background:#fff}
 .bar{position:sticky;top:0;z-index:10;background:#fff;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 12px;border-bottom:1px solid var(--line)}
 .bar h1{flex:1;margin:0;font-size:19px;font-weight:800}
@@ -128,8 +120,6 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-
-/* Tableau de bord */
 .dash{background:#F3F7F4}
 .dh{background:linear-gradient(180deg,#0B4D2B,#0F6B3A);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 28px;border-radius:0 0 28px 28px;display:flex;align-items:center;gap:12px}
 .av{width:48px;height:48px;border-radius:50%;background:var(--yellow);color:#0B3D22;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
@@ -150,14 +140,12 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .btn.locked{background:#DCE5E0;color:#4A5D53;cursor:not-allowed;box-shadow:none}
 .btn.locked:hover,.btn.locked:active{transform:none}
 .empty small{font-size:12.5px;color:var(--muted)}
-.tabs{position:sticky;bottom:0;margin-top:auto;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:8px 4px calc(10px + env(safe-area-inset-bottom,0px))}
+.tabs{position:sticky;bottom:0;margin-top:auto;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(10px + env(safe-area-inset-bottom,0px))}
 .tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#5F6F66;padding:4px 0;min-height:48px}
 .tab.on{color:var(--green)}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#10231A;color:#fff;font-size:13px;line-height:1.4;padding:12px 16px;border-radius:14px;max-width:min(360px,calc(100vw - 32px));text-align:center;opacity:0;pointer-events:none;transition:all .3s;z-index:30}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-
-/* Portefeuille, profil, détails */
 .view{display:flex;flex-direction:column;gap:14px}
 .bal{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;width:100%;border:0;border-radius:22px;padding:20px;font-family:inherit;background:linear-gradient(135deg,#0B4D2B,#138A47);color:#fff;box-shadow:0 8px 24px rgba(15,107,58,.25)}
 .bal span{font-size:13px;color:#E3F3E9}.bal .amt{font-size:32px;font-weight:800;letter-spacing:-.5px}.bal small{font-size:12.5px;color:var(--lime);font-weight:700}
@@ -181,13 +169,13 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:
 select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;background:none;color:var(--ink);width:100%}
 .fi input:disabled{color:var(--muted);background:none}
 
-
-/* Paramètres : sections séparées dans des onglets horizontaux */
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rbtn{height:34px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:700}
 .settings-intro{padding:2px 2px 0}.settings-eyebrow{margin:0 0 5px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.settings-intro h2{margin:0;font-size:23px;letter-spacing:-.5px}.settings-intro p:last-child{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
-.settings-tabs{display:flex;align-items:stretch;gap:0;background:#E6F3EB;border:1px solid #CBE0D2;border-radius:16px;padding:4px;width:100%}.settings-tab{min-width:0;flex:1;height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:800 14px 'Plus Jakarta Sans',sans-serif;transition:background-color .2s,color .2s,box-shadow .2s,transform .15s}.settings-tab:not([hidden]):hover{color:var(--green)}.settings-tab[aria-selected="true"]{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(16,35,26,.12)}.settings-tab:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.settings-panel{animation:rise .28s ease both}.settings-panel[hidden]{display:none!important}.settings-signout{margin-top:2px!important}.settings-panel .section-title{margin:0 0 2px;font-size:17px}.settings-panel .section-copy{margin:0 0 4px;font-size:13px;line-height:1.45;color:var(--muted)}
+.settings-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 16px rgba(16,35,26,.06)}.settings-block-title{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16px;font-weight:800}.settings-block-title svg{color:var(--green)}.settings-block-copy{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.settings-account{display:flex;align-items:center;gap:13px;margin:12px 0 16px}.settings-account-avatar{width:54px;height:54px;flex:none;border-radius:50%;background:var(--yellow);color:#0B3D22;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;box-shadow:0 4px 12px rgba(245,184,46,.28)}.settings-account-copy{min-width:0}.settings-account-copy b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.settings-account-copy small{display:block;margin-top:3px;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.settings-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:14px;background:var(--soft);border:1px solid #CBE0D2;color:var(--muted);font-size:12.5px;font-weight:700}.settings-status-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;background:#fff;color:var(--green);font-size:11.5px;font-weight:800}.settings-status-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.settings-menu{padding:6px 18px}.settings-menu .settings-block-title{margin-top:12px}.settings-menu .settings-block-copy{margin-bottom:8px}.settings-row{width:100%;display:flex;align-items:center;gap:11px;padding:13px 0;border:0;background:none;color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}.settings-row+.settings-row{border-top:1px solid var(--line)}.settings-row:hover .settings-row-icon{background:var(--soft);color:var(--green);border-color:#B9D9C6}.settings-row:focus-visible{outline:3px solid var(--lime);outline-offset:-2px;border-radius:10px}.settings-row-icon{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:10px;background:#F7FAF8;color:#708077;display:flex;align-items:center;justify-content:center;transition:background-color .2s,color .2s,border-color .2s}.settings-row-copy{flex:1;min-width:0}.settings-row-copy b{display:block;font-size:14px}.settings-row-copy small{display:block;margin-top:2px;color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.settings-chevron{width:18px;height:18px;flex:none;color:#82938A}
+.services-hero{background:linear-gradient(135deg,#0B4D2B,#138A47);border-radius:22px;padding:20px;color:#fff;box-shadow:0 8px 24px rgba(15,107,58,.22)}.services-hero p{margin:0;color:#E3F3E9;font-size:13px;line-height:1.45}.services-hero p:first-child{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.services-hero h2{margin:6px 0 7px;font-size:23px;letter-spacing:-.5px}.services-list{display:flex;flex-direction:column;gap:10px}.service-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px;box-shadow:0 3px 12px rgba(16,35,26,.04)}.service-icon{width:44px;height:44px;flex:none;border-radius:14px;background:var(--soft);color:var(--green);display:flex;align-items:center;justify-content:center}.service-copy{flex:1;min-width:0}.service-copy b{display:block;font-size:14px}.service-copy small{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.4}.service-state{flex:none;border-radius:999px;background:#E6F3EB;color:var(--green);padding:5px 8px;font-size:11px;font-weight:800}.service-card.pending{background:#FAFCFA}.service-card.pending .service-icon{background:#F3F5F4;color:#708077}.service-card.pending .service-state{background:#F0F2F1;color:#708077}
 .fi textarea{border:0;outline:0;padding:0;font:600 15px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:none;width:100%;resize:none}
 .btn.danger:not(:disabled){background:var(--err);color:#fff;box-shadow:none}
 .vs{width:84px;height:84px;margin:6px auto 14px;position:relative}
@@ -202,12 +190,7 @@ select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;backgroun
 .boot.off{opacity:0;pointer-events:none}.boot img{width:96px;height:96px;object-fit:contain}.boot p{margin:0}
 .boot .vspin{position:static;width:42px;height:42px;border-color:rgba(255,255,255,.25);border-top-color:var(--yellow)}
 
-/* Connexion + notifications */
 .forgot{align-self:flex-end;margin:10px 4px 0;background:none;border:0;color:var(--green);font-weight:700;font-size:13px;padding:8px 4px}
-.fbar{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:14px 20px 4px}
-.fchip{height:38px;padding:0 16px;border-radius:19px;font-size:13px;font-weight:700;flex:none}
-.fchip.on{background:var(--green);color:#fff}
-.fchip.on:hover:not(:disabled){background:var(--green)}
 .nlist{list-style:none;margin:0;padding:8px 20px 28px;display:flex;flex-direction:column;gap:10px}
 .nitem{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff;animation:rise .4s both}
 .nitem.unread{background:#F1F8F4;border-color:#B9D9C6}
@@ -220,7 +203,6 @@ select{border:0;outline:0;font:600 15px 'Plus Jakarta Sans',sans-serif;backgroun
 .nitem:not(.unread) .udot{display:none}
 .nempty{text-align:center;color:var(--muted);font-size:14px;padding:40px 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-/* PWA iOS : au lancement dvh=768 alors que l'écran fait 812 (lvh) -> on se cale sur lvh */
 @media (display-mode:standalone) and (max-width:479px){
 html,body{min-height:100vh;min-height:100lvh}
 .screen{min-height:100vh;min-height:100lvh}
@@ -230,6 +212,7 @@ html,body{min-height:100vh;min-height:100lvh}
 <body data-screen="home">
 <div class="stage">
 
+<!-- ===== ACCUEIL ===== -->
 <main class="screen" id="home">
   <img class="logo" draggable="false" src="icons/icon-512.png" alt="STARKY-ECO" width="512" height="512" decoding="async" fetchpriority="high">
   <h1 class="rise" style="animation-delay:.1s">STARKY<span>-ECO</span></h1>
@@ -250,6 +233,7 @@ html,body{min-height:100vh;min-height:100lvh}
   </div>
 </main>
 
+<!-- ===== INSCRIPTION ===== -->
 <main class="screen page" id="signup" hidden>
   <header class="bar">
     <button class="chip back" id="goHome" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -271,6 +255,7 @@ html,body{min-height:100vh;min-height:100lvh}
   </div>
 </main>
 
+<!-- ===== TABLEAU DE BORD ===== -->
 <main class="screen dash" id="dashboard" hidden>
   <header class="dh">
     <span class="av" id="avatar">K</span>
@@ -293,37 +278,51 @@ html,body{min-height:100vh;min-height:100lvh}
       <ul class="txl" id="txl"></ul>
       <p class="nempty" id="txe">Aucune transaction pour le moment.</p>
     </section>
+    <section class="view" id="v-services" hidden>
+      <div class="services-hero">
+        <p>Écosystème Starky-AI</p>
+        <h2>Services</h2>
+        <p>Retrouvez ici l’ensemble de vos services Starky-AI.</p>
+      </div>
+      <div class="services-list">
+        <article class="service-card">
+          <span class="service-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14h.01"/></svg></span>
+          <div class="service-copy"><b>STARKY-ECO</b><small>Votre portefeuille et vos transactions.</small></div>
+          <span class="service-state">Disponible</span>
+        </article>
+        <article class="service-card pending">
+          <span class="service-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg></span>
+          <div class="service-copy"><b>Autres services</b><small>Les prochains services Starky-AI apparaîtront ici.</small></div>
+          <span class="service-state">Bientôt</span>
+        </article>
+      </div>
+    </section>
     <section class="view" id="v-settings" hidden>
       <div class="settings-intro">
-        <p class="settings-eyebrow">Mon compte</p>
+        <p class="settings-eyebrow">Espace personnel</p>
         <h2>Paramètres</h2>
-        <p>Choisissez une section pour afficher uniquement son contenu.</p>
       </div>
-      <div class="settings-tabs" role="tablist" aria-label="Sections des paramètres">
-        <button class="settings-tab" id="segP" type="button" role="tab" aria-selected="true" aria-controls="s-profile">Profil</button>
-        <button class="settings-tab" id="segM" type="button" role="tab" aria-selected="false" aria-controls="s-msgs" hidden>Messages</button>
-      </div>
-      <section class="card2 settings-panel" id="s-profile" role="tabpanel" aria-labelledby="segP" tabindex="0">
-        <h3 class="section-title">Mon profil</h3>
-        <p class="section-copy">Mettez à jour vos informations de connexion et de paiement.</p>
-        <div class="field"><div class="fi"><label for="p-name">Nom et prénom</label><input id="p-name" type="text" autocomplete="name"></div></div>
-        <div class="field"><div class="fi"><label for="p-email">Adresse email (identifiant de connexion)</label><input id="p-email" type="email" disabled></div></div>
-        <div><div class="field"><div class="fi"><label for="p-phone">Numéro de téléphone</label><div class="prow"><span class="pre">+225</span><input id="p-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div></div></div><p class="note">Ce numéro est utilisé pour vos transactions : dépôts et retraits.</p></div>
-        <div class="field"><div class="fi"><label for="p-pw">Nouveau mot de passe (facultatif)</label><input id="p-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"></div></div>
-        <button class="btn green" id="pSave">Enregistrer</button>
-        <button class="btn ghost" id="pDel" style="background:#fff;color:var(--err);border-color:var(--err)">Supprimer mon compte</button>
-        <p class="note" style="text-align:center">Un seul compte pour tous les produits Starky-AI.</p>
+      <section class="settings-block">
+        <h3 class="settings-block-title"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Compte</h3>
+        <div class="settings-account">
+          <span class="settings-account-avatar" id="settingsAvatar">S</span>
+          <div class="settings-account-copy"><b id="settingsName">Mon profil</b><small id="settingsEmail">Vos informations personnelles</small></div>
+        </div>
+        <div class="settings-status-row"><span>Statut du compte</span><span class="settings-status-badge">Actif</span></div>
       </section>
-      <section class="card2 settings-panel" id="s-msgs" role="tabpanel" aria-labelledby="segM" tabindex="0" hidden>
-        <h3 class="section-title">Messages aux utilisateurs</h3>
-        <p class="section-copy">Cette section est réservée aux administrateurs.</p>
-        <p class="note" style="margin:0">Le message sera affiché dans les notifications de tous les utilisateurs.</p>
-        <div class="field"><div class="fi"><label for="m-title">Titre (facultatif)</label><input id="m-title" type="text" maxlength="100"></div></div>
-        <div class="field"><div class="fi"><label for="m-body">Message</label><textarea id="m-body" rows="3" maxlength="1000"></textarea></div></div>
-        <div class="field"><div class="fi"><label for="m-dur">Durée d’affichage</label><select id="m-dur"><option value="1">1 heure</option><option value="24" selected>24 heures</option><option value="168">7 jours</option><option value="0">Sans limite</option></select></div></div>
-        <button class="btn green" id="mSend">Envoyer à tous</button>
-        <h2 class="h2">Messages en ligne</h2>
-        <ul class="txl" id="mlist"></ul>
+      <section class="settings-block settings-menu" aria-label="Gestion du compte">
+        <h3 class="settings-block-title"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Gestion du compte</h3>
+        <p class="settings-block-copy">Accédez à vos informations et aux outils de votre compte.</p>
+        <button class="settings-row" id="openProfile" type="button">
+          <span class="settings-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>
+          <span class="settings-row-copy"><b>Profil</b><small>Informations et sécurité</small></span>
+          <svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button class="settings-row" id="openMsgs" type="button" hidden>
+          <span class="settings-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H7l-3 3z"/><path d="M8 9h8M8 12h5"/></svg></span>
+          <span class="settings-row-copy"><b>Messages</b><small>Notifications envoyées à tous</small></span>
+          <svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
       </section>
       <button class="btn ghost settings-signout" id="pOut" style="background:#fff;color:var(--err);border-color:var(--err)">Se déconnecter</button>
     </section>
@@ -331,10 +330,51 @@ html,body{min-height:100vh;min-height:100lvh}
   <nav class="tabs" aria-label="Navigation">
     <button class="tab on" data-v="home" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Accueil</button>
     <button class="tab" data-v="wallet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h.01M3 10h18"/></svg>Portefeuille</button>
-    <button class="tab" data-v="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Paramètres</button>
+    <button class="tab" data-v="services"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg>Services</button>
+    <button class="tab" data-v="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 000-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Paramètres</button>
   </nav>
 </main>
 
+<!-- ===== PAGE PROFIL (Paramètres > Profil) ===== -->
+<main class="screen page" id="profile" hidden>
+  <header class="bar">
+    <button class="chip back" id="backProfile" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <h1>Mon profil</h1>
+  </header>
+  <div class="pbody">
+    <p class="sub">Mettez à jour vos informations de connexion et de paiement.</p>
+    <div class="fields">
+      <div class="field"><div class="fi"><label for="p-name">Nom et prénom</label><input id="p-name" type="text" autocomplete="name"></div></div>
+      <div class="field"><div class="fi"><label for="p-email">Adresse email (identifiant de connexion)</label><input id="p-email" type="email" disabled></div></div>
+      <div><div class="field"><div class="fi"><label for="p-phone">Numéro de téléphone</label><div class="prow"><span class="pre">+225</span><input id="p-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div></div></div><p class="note">Ce numéro est utilisé pour vos transactions : dépôts et retraits.</p></div>
+      <div class="field"><div class="fi"><label for="p-pw">Nouveau mot de passe (facultatif)</label><input id="p-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"></div></div>
+    </div>
+    <button class="btn green" id="pSave" style="margin-top:20px">Enregistrer</button>
+    <button class="btn ghost" id="pDel" style="background:#fff;color:var(--err);border-color:var(--err);margin-top:12px">Supprimer mon compte</button>
+    <p class="note" style="text-align:center;margin-top:16px">Un seul compte pour tous les produits Starky-AI.</p>
+  </div>
+</main>
+
+<!-- ===== PAGE MESSAGES (Paramètres > Messages, admin) ===== -->
+<main class="screen page" id="msgs" hidden>
+  <header class="bar">
+    <button class="chip back" id="backMsgs" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <h1>Messages</h1>
+  </header>
+  <div class="pbody">
+    <p class="sub">Cette section est réservée aux administrateurs. Le message sera affiché dans les notifications de tous les utilisateurs.</p>
+    <div class="fields">
+      <div class="field"><div class="fi"><label for="m-title">Titre (facultatif)</label><input id="m-title" type="text" maxlength="100"></div></div>
+      <div class="field"><div class="fi"><label for="m-body">Message</label><textarea id="m-body" rows="3" maxlength="1000"></textarea></div></div>
+      <div class="field"><div class="fi"><label for="m-dur">Durée d’affichage</label><select id="m-dur"><option value="1">1 heure</option><option value="24" selected>24 heures</option><option value="168">7 jours</option><option value="0">Sans limite</option></select></div></div>
+    </div>
+    <button class="btn green" id="mSend" style="margin-top:16px">Envoyer à tous</button>
+    <h2 class="h2" style="margin-top:24px">Messages en ligne</h2>
+    <ul class="txl" id="mlist"></ul>
+  </div>
+</main>
+
+<!-- ===== CONNEXION ===== -->
 <main class="screen page" id="login" hidden>
   <header class="bar"><button class="chip back" id="backLogin" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>Se connecter</h1></header>
   <div class="pbody">
@@ -350,6 +390,7 @@ html,body{min-height:100vh;min-height:100lvh}
   </div>
 </main>
 
+<!-- ===== NOTIFICATIONS ===== -->
 <main class="screen page" id="notifs" hidden>
   <header class="bar"><button class="chip back" id="backNotifs" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>Notifications</h1></header>
   <ul class="nlist" id="nlist">
@@ -365,7 +406,6 @@ html,body{min-height:100vh;min-height:100lvh}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  /* numéros : +225 fixe, 10 chiffres exactement, sans espaces */
   ['phone','p-phone'].forEach(function(id){
     var el=$(id);
     el.addEventListener('input',function(){
@@ -428,19 +468,8 @@ html,body{min-height:100vh;min-height:100lvh}
     markSeen();
     show('dashboard','back');
   });
-  document.querySelectorAll('.fchip').forEach(function(c){
-    c.addEventListener('click',function(){
-      document.querySelectorAll('.fchip').forEach(function(x){x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',String(x===c));});
-      var n=0;
-      document.querySelectorAll('.nitem').forEach(function(it){
-        var ok=c.dataset.f==='all'||it.dataset.cat===c.dataset.f; it.hidden=!ok; if(ok) n++;
-      });
-      $('nempty').hidden=n>0;
-    });
-  });
 
-
-  /* ---------- Supabase Auth (appels REST, sans bibliothèque) ---------- */
+  /* ---------- Supabase Auth ---------- */
   var S=window.STARKY||{},BR=String((window.STARKY||{}).BRIDGE||'').replace(/\/+$/,''),SK='starky_session',sess=null,me={},tx=[],tt,wt;
   try{sess=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
   function save(v){sess=v;try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}}
@@ -531,6 +560,9 @@ html,body{min-height:100vh;min-height:100lvh}
       $('hello').textContent=first?'Bonjour, '+first+' !':'Bonjour !';
       $('avatar').textContent=(first||me.email||'S').charAt(0).toUpperCase();
       $('p-name').value=me.name;$('p-email').value=me.email||'';$('p-phone').value=me.phone;
+      $('settingsAvatar').textContent=(first||me.email||'S').charAt(0).toUpperCase();
+      $('settingsName').textContent=me.name||'Mon profil';
+      $('settingsEmail').textContent=me.email||'Vos informations personnelles';
       view('home');show('dashboard','fwd');startTimers();
       return Promise.all([loadTx(true),loadNotifs(),checkAdmin()]);
     });
@@ -545,9 +577,9 @@ html,body{min-height:100vh;min-height:100lvh}
   function bootDone(){setTimeout(function(){var b=$('boot');b.classList.add('off');setTimeout(function(){b.remove()},450)},Math.max(0,800-(Date.now()-t0)))}
   if(sess) token().then(enter).catch(function(){}).then(bootDone); else bootDone();
 
-  /* ---------- onglets : Accueil / Portefeuille / Profil ---------- */
+  /* ---------- onglets du tableau de bord ---------- */
   function view(n){
-    ['home','wallet','settings'].forEach(function(v){$('v-'+v).hidden=v!==n});
+    ['home','wallet','services','settings'].forEach(function(v){$('v-'+v).hidden=v!==n});
     document.querySelectorAll('.tab').forEach(function(t){
       var on=t.dataset.v===n;t.classList.toggle('on',on);
       if(on)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
@@ -556,7 +588,13 @@ html,body{min-height:100vh;min-height:100lvh}
   }
   document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){view(t.dataset.v)})});
 
-  /* ---------- portefeuille : solde en haut, historique en bas ---------- */
+  /* ---------- ouverture des pages Paramètres ---------- */
+  $('openProfile').addEventListener('click',function(){show('profile','fwd')});
+  $('openMsgs').addEventListener('click',function(){if(me.admin)show('msgs','fwd')});
+  $('backProfile').addEventListener('click',function(){show('dashboard','back')});
+  $('backMsgs').addEventListener('click',function(){show('dashboard','back')});
+
+  /* ---------- portefeuille ---------- */
   var STAT={successful:'Réussi',failed:'Échoué',cancelled:'Annulé',canceled:'Annulé',expired:'Expiré',rejected:'Refusé',declined:'Refusé',refunded:'Remboursé'};
   var TYPE={collect:'Dépôt',payout:'Retrait'};
   function dt(v){var d=v?new Date(v):null;return d&&!isNaN(d)?d.toLocaleString('fr-FR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—'}
@@ -584,7 +622,7 @@ html,body{min-height:100vh;min-height:100lvh}
     $('txe').hidden=tx.length>0;
   }
 
-  /* ---------- feuille : détails d'une transaction / dépôt / retrait ---------- */
+  /* ---------- feuille ---------- */
   function sheet(title,fill,closeTxt){$('sTitle').textContent=title;var b=$('sBody');b.textContent='';fill(b);$('sClose').textContent=closeTxt||'Fermer';$('sheet').hidden=false}
   $('sClose').addEventListener('click',function(){$('sheet').hidden=true});
   $('sheet').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
@@ -622,6 +660,7 @@ html,body{min-height:100vh;min-height:100lvh}
   }
   $('bDep').addEventListener('click',function(){act(true)});
   $('bRet').addEventListener('click',function(){act(false)});
+
   /* ---------- profil ---------- */
   $('pSave').addEventListener('click',function(){
     var b=this,n=$('p-name').value.trim(),p=$('p-phone').value,pw=$('p-pw').value;
@@ -633,17 +672,19 @@ html,body{min-height:100vh;min-height:100lvh}
     token().then(function(t){return sb('/auth/v1/user',{m:'PUT',tok:t,b:body})}).then(function(){
       me.name=n;me.phone=p;$('p-pw').value='';
       var f=n.split(/\s+/)[0];$('hello').textContent='Bonjour, '+f+' !';$('avatar').textContent=f.charAt(0).toUpperCase();
+      $('settingsAvatar').textContent=f.charAt(0).toUpperCase();
+      $('settingsName').textContent=n;$('settingsEmail').textContent=me.email;
       toast('Profil mis à jour.');
     }).catch(function(e){toast(e.message)}).then(function(){load(b,false,'Enregistrer')});
   });
   $('pOut').addEventListener('click',function(){
-    var t=sess&&sess.access_token;save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('segM').hidden=true;
+    var t=sess&&sess.access_token;save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('openMsgs').hidden=true;
     if(t)call(S.SUPABASE_URL+'/auth/v1/logout',{m:'POST',k:1,tok:t}).catch(function(){});
     ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});
     refresh();lrefresh();show('home','back');
   });
 
-  /* ---------- vérification d'un paiement en temps réel ---------- */
+  /* ---------- vérification d'un paiement ---------- */
   var wt,rt=null,tk=0,payRef=null;
   function pay(ref,dep){
     payRef=ref;
@@ -672,18 +713,18 @@ html,body{min-height:100vh;min-height:100lvh}
     loadTx(true);
   }
 
-  /* ---------- historique : actualisation auto (10 s) + bouton ---------- */
+  /* ---------- historique auto ---------- */
   function startTimers(){
     clearInterval(rt);tk=0;
     rt=setInterval(function(){
       if(!sess||document.hidden)return;tk++;
       if(!$('v-wallet').hidden)loadTx(true);
-      if(tk%3===0){loadNotifs();if(me.admin&&!$('s-msgs').hidden)loadAdminMsgs()}
+      if(tk%3===0){loadNotifs();if(me.admin&&!$('msgs').hidden)loadAdminMsgs()}
     },10000);
   }
   $('bRef').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Actualisation…';loadTx().then(function(){b.disabled=false;b.textContent='Actualiser'})});
 
-  /* ---------- notifications lues depuis Supabase ---------- */
+  /* ---------- notifications ---------- */
   var notifs=[],seen=[];try{seen=JSON.parse(localStorage.getItem('starky_seen')||'[]')}catch(e){}
   function live(n){return !n.expires_at||new Date(n.expires_at)>new Date()}
   function loadNotifs(){
@@ -703,30 +744,12 @@ html,body{min-height:100vh;min-height:100lvh}
   }
   function markSeen(){seen=notifs.map(function(n){return n.id});try{localStorage.setItem('starky_seen',JSON.stringify(seen))}catch(e){}renderNotifs()}
 
-  /* ---------- paramètres : onglets horizontaux Profil / Messages (admin) ---------- */
-  function seg(p){
-    var profile=p==='profile',profileTab=$('segP'),messagesTab=$('segM');
-    $('s-profile').hidden=!profile;$('s-msgs').hidden=profile;
-    profileTab.setAttribute('aria-selected',String(profile));messagesTab.setAttribute('aria-selected',String(!profile));
-    profileTab.tabIndex=profile?0:-1;messagesTab.tabIndex=profile?-1:0;
-    if(!profile)loadAdminMsgs();
-  }
-  $('segP').addEventListener('click',function(){seg('profile')});
-  $('segM').addEventListener('click',function(){if(me.admin)seg('msgs')});
-  document.querySelector('.settings-tabs').addEventListener('keydown',function(e){
-    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
-    var tabs=Array.prototype.filter.call(this.querySelectorAll('[role="tab"]'),function(tab){return !tab.hidden});
-    if(tabs.length<2)return;
-    var i=tabs.indexOf(document.activeElement);if(i<0)return;
-    e.preventDefault();var next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];next.click();next.focus();
-  });
+  /* ---------- admin ---------- */
   function checkAdmin(){
     return token().then(function(t){return sb('/rest/v1/admins?select=user_id',{tok:t})}).then(function(r){
-      me.admin=Array.isArray(r)&&r.length>0;$('segM').hidden=!me.admin;if(!me.admin)seg('profile');
-    }).catch(function(){me.admin=false;$('segM').hidden=true;seg('profile')});
+      me.admin=Array.isArray(r)&&r.length>0;$('openMsgs').hidden=!me.admin;
+    }).catch(function(){me.admin=false;$('openMsgs').hidden=true});
   }
-
-  /* ---------- admin : envoyer / supprimer un message pour tous ---------- */
   function loadAdminMsgs(){
     token().then(function(t){return sb('/rest/v1/notifications?select=id,title,body,created_at,expires_at&order=created_at.desc&limit=50',{tok:t})}).then(function(r){
       var ul=$('mlist');ul.textContent='';
@@ -752,7 +775,7 @@ html,body{min-height:100vh;min-height:100lvh}
       .catch(function(e){toast(e.message)}).then(function(){load(b,false,'Envoyer à tous')});
   });
 
-  /* ---------- suppression définitive du compte ---------- */
+  /* ---------- suppression compte ---------- */
   $('pDel').addEventListener('click',function(){
     sheet('Supprimer mon compte',function(b){
       b.innerHTML='<p class="note" style="margin:0 0 12px">Cette action est <b>définitive</b> : votre compte et votre accès à tous les produits Starky-AI seront supprimés. L’historique de vos paiements est conservé pour la comptabilité. Votre solde doit être à 0.</p>'
@@ -762,7 +785,7 @@ html,body{min-height:100vh;min-height:100lvh}
       $('dok').addEventListener('click',function(){
         var btn=this;load(btn,true);
         token().then(function(t){return sb('/rest/v1/rpc/delete_my_account',{m:'POST',tok:t,b:{}})}).then(function(){
-          save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('segM').hidden=true;$('sheet').hidden=true;
+          save(null);me={};tx=[];notifs=[];clearInterval(wt);clearInterval(rt);$('openMsgs').hidden=true;$('sheet').hidden=true;
           ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});refresh();lrefresh();show('home','back');toast('Votre compte a été supprimé.');
         }).catch(function(e){
           $('derr').textContent=/balance_not_zero/.test(e.message)?'Votre solde n’est pas nul : retirez-le avant de supprimer votre compte.':e.message;
@@ -788,7 +811,6 @@ html,body{min-height:100vh;min-height:100lvh}
   function busy(){var l=document.querySelectorAll('input[type=text],input[type=tel],input[type=password],input[type=email],input[type=number]');for(var i=0;i<l.length;i++){if(l[i].value)return true}return false}
   function reloadNow(){if(reloading)return;reloading=true;location.reload()}
   function applyUpdate(){if(busy()){pending=true}else{reloadNow()}}
-  // si une saisie était en cours, on recharge dès que l'appli passe en arrière-plan
   document.addEventListener('visibilitychange',function(){if(document.hidden&&pending)reloadNow()});
   function hash(t){var h=0;for(var i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))|0}return t.length+':'+h}
   function fetchHtml(){return fetch(location.href.split('#')[0],{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).catch(function(){return null})}
