@@ -1,8 +1,10 @@
 // STARKY-ECO — service worker
 // HTML : réseau d'abord (toujours la dernière version), cache seulement hors ligne.
-// Autres fichiers (icônes, manifest, polices) : cache puis mise à jour en arrière-plan.
-const CACHE = 'starky-eco-runtime';
+// Fichiers statiques (icônes, manifest, polices) : cache puis mise à jour en arrière-plan.
+// API (Supabase, bridge de paiement) : JAMAIS mises en cache, sinon un compte peut recevoir les données d'un autre.
+const CACHE = 'starky-eco-runtime-v2'; // nouveau nom : supprime l'ancien cache qui contenait des réponses d'API
 const PRECACHE = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -19,10 +21,15 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (req.headers.has('authorization')) return; // requête d'un utilisateur connecté : jamais de cache
   const url = new URL(req.url);
+  const sameOrigin = url.origin === location.origin;
+  if (!sameOrigin && !FONT_HOSTS.includes(url.hostname)) return; // Supabase, bridge, etc. : réseau uniquement
+  if (sameOrigin && url.pathname.startsWith('/api/')) return;
+
   const isHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
 
-  if (isHtml && url.origin === location.origin) {
+  if (isHtml && sameOrigin) {
     e.respondWith(
       fetch(req, { cache: 'no-store' })
         .then((res) => {
