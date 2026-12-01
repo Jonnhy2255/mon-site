@@ -534,17 +534,17 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
   });
 
   /* ---------- Supabase ---------- */
-  var S=window.STARKY||{},BR=String((window.STARKY||{}).BRIDGE||'').replace(/\/+$/,''),SK='starky_session',sess=null,me={},tx=[],tt,wt;
+  var gen=0,S=window.STARKY||{},BR=String((window.STARKY||{}).BRIDGE||'').replace(/\/+$/,''),SK='starky_session',sess=null,me={},tx=[],tt,wt;
   try{sess=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
   function save(v){sess=v;try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}}
   function toSess(d){return{access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)}}
   var ERR={invalid_credentials:'Email ou mot de passe incorrect.',email_not_confirmed:'Confirmez d’abord votre email (lien reçu par mail).',user_already_exists:'Un compte existe déjà avec cet email.',weak_password:'Mot de passe trop faible.',same_password:'Choisissez un mot de passe différent.',over_email_send_rate_limit:'Trop de tentatives, réessayez dans quelques minutes.'};
   function call(url,o){
-    o=o||{}; var h={'Content-Type':'application/json'};
+    o=o||{}; var g=gen,h={'Content-Type':'application/json'};
     if(o.k) h.apikey=S.SUPABASE_KEY; if(o.tok) h.Authorization='Bearer '+o.tok;
-    return fetch(url,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined}).then(function(r){
+    return fetch(url,{cache:'no-store',method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined}).then(function(r){
       return r.json().catch(function(){return{}}).then(function(j){
-        if(!r.ok){var e=new Error(ERR[j.error_code]||j.error||j.message||j.msg||'Une erreur est survenue. Réessayez.');e.status=r.status;throw e}
+        if(o.tok&&g!==gen)return new Promise(function(){});if(!r.ok){var e=new Error(ERR[j.error_code]||j.error||j.message||j.msg||'Une erreur est survenue. Réessayez.');e.status=r.status;throw e}
         return j;
       });
     });
@@ -587,7 +587,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
     var b=this;load(b,true);
     sb('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',b:{email:$('email').value.trim().toLowerCase(),password:$('pw').value,data:{full_name:$('name').value.trim(),phone:$('phone').value}}})
       .then(function(d){
-        if(d.access_token){save(toSess(d));return enter()}
+        if(d.access_token){gen++;save(toSess(d));return enter()}
         toast('Compte créé. Confirmez votre email, puis connectez-vous.');show('login','fwd');
       })
       .catch(function(e){toast(e.message)})
@@ -610,7 +610,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
   $('loginBtn').addEventListener('click',function(){
     var b=this;load(b,true);
     sb('/auth/v1/token?grant_type=password',{m:'POST',b:{email:$('lemail').value.trim().toLowerCase(),password:$('lpw').value}})
-      .then(function(d){save(toSess(d));return enter()})
+      .then(function(d){gen++;save(toSess(d));return enter()})
       .catch(function(e){toast(e.message)})
       .then(function(){load(b,false,'Se connecter');lrefresh()});
   });
@@ -800,8 +800,8 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
         var btn=this;load(btn,true);
         var t=sess&&sess.access_token;
         if(t)call(S.SUPABASE_URL+'/auth/v1/logout',{m:'POST',k:1,tok:t}).catch(function(){});
-        save(null);me={};tx=[];sub=null;notifs=[];clearInterval(wt);clearInterval(rt);renderSub();$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
-        ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});
+        gen++;save(null);me={};tx=[];sub=null;notifs=[];render();renderNotifs();clearInterval(wt);clearInterval(rt);renderSub();$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
+        ['lemail','lpw','pw','pw2','p-pw','name','email','phone'].forEach(function(i){$(i).value=''});
         refresh();lrefresh();show('home','back');
       });
     },'Annuler');
@@ -960,8 +960,8 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
       $('dok').addEventListener('click',function(){
         var btn=this;load(btn,true);
         token().then(function(t){return sb('/rest/v1/rpc/delete_my_account',{m:'POST',tok:t,b:{}})}).then(function(){
-          save(null);me={};tx=[];sub=null;notifs=[];clearInterval(wt);clearInterval(rt);renderSub();$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
-          ['lpw','pw','pw2','p-pw'].forEach(function(i){$(i).value=''});refresh();lrefresh();show('home','back');toast('Votre compte a été supprimé.');
+          gen++;save(null);me={};tx=[];sub=null;notifs=[];render();renderNotifs();clearInterval(wt);clearInterval(rt);renderSub();$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
+          ['lemail','lpw','pw','pw2','p-pw','name','email','phone'].forEach(function(i){$(i).value=''});refresh();lrefresh();show('home','back');toast('Votre compte a été supprimé.');
         }).catch(function(e){
           $('derr').textContent=/balance_not_zero/.test(e.message)?'Votre solde n’est pas nul : retirez-le avant de supprimer votre compte.':e.message;
           load(btn,false,'Supprimer définitivement');
