@@ -42,14 +42,14 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .screen{grid-area:1/1;min-width:0;min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column}
 @media (min-width:480px){.screen{min-height:min(844px,calc(100dvh - 32px))}}
 
-@keyframes enterFwd{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
-@keyframes leaveFwd{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-48px)}}
-@keyframes enterBack{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
-@keyframes leaveBack{from{opacity:1;transform:none}to{opacity:0;transform:translateX(48px)}}
-.enter-fwd{animation:enterFwd .38s cubic-bezier(.2,.8,.2,1) both}
-.leave-fwd{animation:leaveFwd .3s ease-in both;pointer-events:none}
-.enter-back{animation:enterBack .38s cubic-bezier(.2,.8,.2,1) both}
-.leave-back{animation:leaveBack .3s ease-in both;pointer-events:none}
+@keyframes pgIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pgInBack{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+@keyframes pgOut{from{opacity:1}to{opacity:0}}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.enter-fwd{animation:pgIn .28s cubic-bezier(.2,.8,.2,1) both}
+.enter-back{animation:pgInBack .26s ease-out both}
+.leave-fwd,.leave-back{animation:pgOut .16s ease-in both;pointer-events:none}
+.view:not([hidden]){animation:viewIn .24s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -224,6 +224,28 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
 .plan{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;margin-bottom:8px}
 .plan.on{border-color:var(--green);background:var(--soft)}
 .plan b{display:block;font-size:14px}.plan small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4;margin-top:2px}.plan .pp{margin-left:auto;font-weight:800;font-size:14px;white-space:nowrap}
+.feed{display:flex;flex-direction:column;gap:14px}
+.nw{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 4px 16px rgba(16,35,26,.06);animation:rise .4s both}
+.nw.urgence{border-color:var(--err)}
+.nw img{display:block;width:100%;max-height:280px;object-fit:cover;background:var(--soft)}
+.nb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ntx{margin:0;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.nb small{font-size:11.5px;color:var(--muted)}
+.bdg{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.bdg.info{background:rgba(47,123,255,.14);color:#2F7BFF}.bdg.nouveaute{background:rgba(15,107,58,.16);color:var(--green)}.bdg.urgence{background:rgba(179,38,30,.14);color:var(--err)}
+.imgpick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:110px;margin-bottom:12px;border:1.5px dashed var(--line);border-radius:16px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;overflow:hidden}
+.imgpick img{width:100%;max-height:240px;object-fit:cover}
+.bsel{display:flex;gap:8px;margin-top:12px}
+.bsel button{flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:700 12.5px 'Plus Jakarta Sans',sans-serif}
+.bsel button.on{border-color:var(--green);background:var(--soft);color:var(--green)}
+.tlink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--green);text-decoration:underline;cursor:pointer}
+.tuto{display:flex;flex-direction:column;gap:10px}
+.tuto details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 14px}
+.tuto summary{padding:14px 0;font-weight:800;font-size:14px;cursor:pointer;list-style:none}
+.tuto summary::-webkit-details-marker{display:none}
+.tuto details[open] summary{color:var(--green)}
+.tuto details p{margin:0 0 14px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.tdoc h3{margin:14px 0 4px;font-size:14px}.tdoc p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
 </style>
 </head>
 <body data-screen="home">
@@ -265,7 +287,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
       <div><div class="field" id="f-pw"><div class="fi"><label for="pw">Mot de passe</label><input id="pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"></div><button type="button" class="chip eye" data-target="pw" aria-label="Afficher le mot de passe" aria-pressed="false"></button></div><p class="msg" id="m-pw"></p></div>
       <div><div class="field" id="f-pw2"><div class="fi"><label for="pw2">Confirmer le mot de passe</label><input id="pw2" type="password" placeholder="Retapez le mot de passe" autocomplete="new-password"></div><button type="button" class="chip eye" data-target="pw2" aria-label="Afficher le mot de passe" aria-pressed="false"></button></div><p class="msg" id="m-pw2"></p></div>
     </div>
-    <label class="terms"><input type="checkbox" id="terms"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>J’accepte les <u>conditions d’utilisation</u> et la <u>politique de confidentialité</u>.</span></label>
+    <label class="terms"><input type="checkbox" id="terms"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>J’accepte les <button type="button" class="tlink" data-doc="terms">conditions d’utilisation</button> et la <button type="button" class="tlink" data-doc="privacy">politique de confidentialité</button>.</span></label>
     <p class="hint" id="hint1" aria-live="polite"></p>
     <button class="btn green" id="submit" disabled>S’inscrire</button>
     <p class="login">Déjà un compte ? <a href="#" id="toHome">Se connecter</a></p>
@@ -281,11 +303,8 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
   </header>
   <div class="dbody">
     <section class="view" id="v-home">
-      <div class="empty">
-        <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></div>
-        <h2>Bienvenue sur STARKY-ECO</h2>
-        <p>Retrouvez votre solde et vos opérations dans l’onglet <b>Portefeuille</b>. Vos informations personnelles sont dans <b>Paramètres</b>.</p>
-      </div>
+      <div class="feed" id="feed"></div>
+      <p class="nempty" id="feedEmpty" hidden>Aucune actualité pour le moment.</p>
     </section>
     <section class="view" id="v-wallet" hidden>
       <div class="bal"><span>Solde disponible</span><b class="amt" data-bal>0 FCFA</b></div>
@@ -334,6 +353,8 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
           <span class="settings-row-copy"><b>Profil</b><small>Informations et sécurité</small></span>
           <svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
         </button>
+        <button class="settings-row" id="openTuto" type="button"><span class="settings-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M8 7h7"/></svg></span><span class="settings-row-copy"><b>Tutoriel</b><small>Prendre l’application en main</small></span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <button class="settings-row" id="openNews" type="button" hidden><span class="settings-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 01-2-2z"/><path d="M17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5"/></svg></span><span class="settings-row-copy"><b>News</b><small>Actualités de la page d’accueil</small></span><svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
         <button class="settings-row" id="openMsgs" type="button" hidden>
           <span class="settings-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H7l-3 3z"/><path d="M8 9h8M8 12h5"/></svg></span>
           <span class="settings-row-copy"><b>Messages</b><small>Notifications envoyées à tous</small></span>
@@ -408,6 +429,33 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
     <h2 class="h2" style="margin-top:24px">Messages en ligne</h2>
     <ul class="txl" id="mlist"></ul>
   </div>
+</main>
+
+<!-- ===== PAGE NEWS (admin) ===== -->
+<main class="screen page" id="newsadm" hidden>
+  <header class="bar"><button class="chip back" id="backNews" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>News</h1></header>
+  <div class="pbody">
+    <p class="sub">Publiez une actualité sur la page d’accueil de tous les utilisateurs.</p>
+    <label class="imgpick" id="imgpick"><input type="file" id="n-file" accept="image/*" hidden><span id="n-ph">Ajouter une image (facultatif)</span><img id="n-prev" alt="" hidden></label>
+    <div class="fields"><div class="field"><div class="fi"><label for="n-body">Texte</label><textarea id="n-body" rows="4" maxlength="1500"></textarea></div></div></div>
+    <div class="bsel" role="radiogroup" aria-label="Badge"><button type="button" class="on" data-b="info">Info</button><button type="button" data-b="nouveaute">Nouveauté</button><button type="button" data-b="urgence">Urgence</button></div>
+    <button class="btn green" id="nSend" style="margin-top:16px">Publier</button>
+    <h2 class="h2" style="margin-top:24px">Publications</h2>
+    <ul class="txl" id="nadmList"></ul>
+  </div>
+</main>
+
+<!-- ===== PAGE TUTORIEL ===== -->
+<main class="screen page" id="tuto" hidden>
+  <header class="bar"><button class="chip back" id="backTuto" aria-label="Retour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>Tutoriel</h1></header>
+  <div class="pbody"><div class="tuto">
+    <details open><summary>Créer un compte et se connecter</summary><p>Touchez « Créer un compte », renseignez votre nom, votre email, votre numéro (10 chiffres) et un mot de passe de 8 caractères minimum, acceptez les conditions, puis confirmez votre email si un lien vous est envoyé. Le même compte sert pour tous les produits Starky AI.</p></details>
+    <details><summary>Déposer de l’argent</summary><p>Portefeuille › Déposer. Choisissez l’opérateur (Orange Money, MTN MoMo ou Moov Money), saisissez le montant (minimum 100 FCFA) puis confirmez. Pour Orange, tapez #144*82# afin d’obtenir le code OTP. Validez ensuite le paiement sur votre téléphone : votre solde se met à jour automatiquement.</p></details>
+    <details><summary>Retirer de l’argent</summary><p>Portefeuille › Retirer (minimum 1 500 FCFA). L’argent est envoyé sur le numéro de votre profil. Cette option est activée progressivement.</p></details>
+    <details><summary>Suivre vos opérations</summary><p>L’historique du Portefeuille liste vos dépôts, retraits et abonnements ; touchez une ligne pour voir les détails. La cloche en haut à droite regroupe vos notifications : paiements effectués et messages de l’équipe.</p></details>
+    <details><summary>S’abonner à Starky Sports</summary><p>Services › Starky-Sports. Choisissez une formule (Journalier, Hebdomadaire, Mensuel ou Annuel) : le montant est débité de votre solde et l’abonnement est activé automatiquement dans Starky Sports. Si vous avez déjà un abonnement en cours, le nouveau démarre à sa fin.</p></details>
+    <details><summary>Profil et sécurité</summary><p>Paramètres › Profil : modifiez votre nom, votre numéro et votre mot de passe. Pour supprimer votre compte, votre solde doit être à 0.</p></details>
+  </div></div>
 </main>
 
 <!-- ===== CONNEXION ===== -->
@@ -495,7 +543,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
       a.hidden=true; a.classList.remove('leave-'+dir);
       b.classList.remove('enter-'+dir);
       current=to; busy=false;
-    },380);
+    },280);
   }
   $('goSignup').addEventListener('click',function(){show('signup','fwd')});
   $('goHome').addEventListener('click',function(){show('home','back')});
@@ -585,7 +633,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
   refresh();
   $('submit').addEventListener('click',function(){
     var b=this;load(b,true);
-    sb('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',b:{email:$('email').value.trim().toLowerCase(),password:$('pw').value,data:{full_name:$('name').value.trim(),phone:$('phone').value}}})
+    sb('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',b:{email:$('email').value.trim().toLowerCase(),password:$('pw').value,data:{full_name:$('name').value.trim(),phone:$('phone').value,terms_accepted_at:new Date().toISOString()}}})
       .then(function(d){
         if(d.access_token){gen++;save(toSess(d));return enter()}
         toast('Compte créé. Confirmez votre email, puis connectez-vous.');show('login','fwd');
@@ -628,7 +676,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
       $('avatar').textContent=(first||me.email||'S').charAt(0).toUpperCase();
       fillProfile();
       view('home');show('dashboard','fwd');startTimers();
-      return Promise.all([loadTx(true),loadNotifs(),checkAdmin()]);
+      return Promise.all([loadTx(true),loadNotifs(),checkAdmin(),loadNews()]);
     });
   }
   (function(){
@@ -666,7 +714,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
       var on=t.dataset.v===n;t.classList.toggle('on',on);
       if(on)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
     });
-    updateHeader(n);
+    updateHeader(n);if(n==='home')loadNews();
     window.scrollTo(0,0);
   }
   document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){view(t.dataset.v)})});
@@ -800,7 +848,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
         var btn=this;load(btn,true);
         var t=sess&&sess.access_token;
         if(t)call(S.SUPABASE_URL+'/auth/v1/logout',{m:'POST',k:1,tok:t}).catch(function(){});
-        gen++;save(null);me={};tx=[];sub=null;notifs=[];render();renderNotifs();clearInterval(wt);clearInterval(rt);renderSub();$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
+        gen++;save(null);me={};tx=[];sub=null;notifs=[];render();renderNotifs();clearInterval(wt);clearInterval(rt);renderSub();$('openNews').hidden=true;$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
         ['lemail','lpw','pw','pw2','p-pw','name','email','phone'].forEach(function(i){$(i).value=''});
         refresh();lrefresh();show('home','back');
       });
@@ -825,7 +873,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
     }
     wt=setInterval(poll,3000);poll();
   }
-  function result(st){
+  function result(st){setTimeout(loadNotifs,1500);
     var ok=st==='successful',lab=STAT[st]||st;
     if(!$('sheet').hidden&&$('vs')){
       var v=$('vs');v.className='vs '+(ok?'ok':'ko');
@@ -836,8 +884,78 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
     loadTx(true);
   }
 
+  /* ---------- actualités (accueil) ---------- */
+  var DOCS={"t": [["Objet", "Starky AI propose un compte unique donnant accès à ses services : Starky-ECO (portefeuille) et Starky Sports (pronostics et contenus)."], ["Compte", "Vous fournissez des informations exactes et vous êtes responsable de la confidentialité de votre mot de passe et des opérations faites avec votre compte. Le service est réservé aux personnes majeures selon la loi de leur pays."], ["Paiements", "Les dépôts et retraits passent par les opérateurs de mobile money (Orange, MTN, Moov) avec le numéro enregistré dans votre profil. Votre solde est exprimé en FCFA. Les frais éventuels des opérateurs restent à votre charge."], ["Abonnements", "Un abonnement Starky Sports donne accès aux options de sa formule pendant sa durée. Il est payé avec le solde du portefeuille et prend fin à la date indiquée. Un abonnement déjà payé n’est pas remboursable, sauf erreur de notre part."], ["Cadeau de bienvenue", "Le cadeau de bienvenue est offert une seule fois par personne, sans contrepartie. Il peut être retiré en cas de fraude."], ["Pronostics", "Les pronostics et analyses sont donnés à titre indicatif, sans garantie de gain. Les jeux d’argent comportent des risques : jouez de façon responsable et uniquement si vous êtes majeur."], ["Comportement", "La fraude, l’usage abusif du service ou la création de comptes pour obtenir plusieurs cadeaux peuvent entraîner la suspension du compte."], ["Suppression et évolution", "Vous pouvez supprimer votre compte à tout moment, à condition que votre solde soit à 0. L’historique des transactions est conservé pour la traçabilité. Ces conditions peuvent évoluer ; vous en serez informé dans l’application."]], "p": [["Données collectées", "Nom, adresse email, numéro de téléphone, historique des transactions et d’abonnement."], ["Utilisation", "Ces données servent uniquement à faire fonctionner vos comptes, vos paiements et vos abonnements, et à vous envoyer des notifications du service."], ["Partage", "Elles sont traitées par nos prestataires techniques (hébergement, opérateurs de paiement) dans la mesure nécessaire au service."], ["Vos choix", "Vous pouvez modifier vos informations dans Profil et supprimer votre compte depuis l’application."]]},news=[],nBadge='info',nBlob=null,BDG={info:'Info',nouveaute:'Nouveauté',urgence:'Urgence'};
+  function imgUrl(p){return S.SUPABASE_URL+'/storage/v1/object/public/news/'+p}
+  function loadNews(){
+    return token().then(function(t){return sb('/rest/v1/news?select=id,body,image_path,badge,created_at&order=created_at.desc&limit=30',{tok:t})})
+      .then(function(r){news=Array.isArray(r)?r:[];renderNews()}).catch(function(){});
+  }
+  function renderNews(){
+    var f=$('feed');f.textContent='';
+    news.forEach(function(n){
+      var c=el('article','nw'+(n.badge==='urgence'?' urgence':''));
+      if(n.image_path){var im=document.createElement('img');im.loading='lazy';im.alt='';im.src=imgUrl(n.image_path);im.onerror=function(){im.remove()};c.appendChild(im)}
+      var b=el('div','nb');b.appendChild(el('span','bdg '+n.badge,BDG[n.badge]||'Info'));
+      if(n.body)b.appendChild(el('p','ntx',n.body));
+      b.appendChild(el('small','',dt(n.created_at)));c.appendChild(b);f.appendChild(c);
+    });
+    $('feedEmpty').hidden=news.length>0;
+    var ul=$('nadmList');ul.textContent='';
+    news.forEach(function(n){
+      var li=el('li','tx'),d=el('div','tt'),x=el('button','chip rbtn','Supprimer');
+      d.append(el('b','',(BDG[n.badge]||'Info')+' · '+(n.body||'Image').slice(0,40)),el('small','',dt(n.created_at)));
+      x.addEventListener('click',function(){
+        if(!confirm('Supprimer cette actualité pour tous les utilisateurs ?'))return;
+        token().then(function(t){
+          if(n.image_path)sb('/storage/v1/object/news/'+encodeURIComponent(n.image_path),{m:'DELETE',tok:t}).catch(function(){});
+          return sb('/rest/v1/news?id=eq.'+encodeURIComponent(n.id),{m:'DELETE',tok:t});
+        }).then(function(){toast('Actualité supprimée.');loadNews()}).catch(function(e){toast(e.message)});
+      });
+      li.append(d,x);ul.appendChild(li);
+    });
+  }
+  function shrink(file,max){
+    return new Promise(function(res,rej){
+      var u=URL.createObjectURL(file),i=new Image();
+      i.onload=function(){var s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error('Image illisible.'))},'image/jpeg',.82)};
+      i.onerror=function(){rej(new Error('Image illisible.'))};i.src=u;
+    });
+  }
+  $('openNews').addEventListener('click',function(){if(me.admin){renderNews();show('newsadm','fwd')}});
+  $('backNews').addEventListener('click',function(){show('dashboard','back')});
+  document.querySelectorAll('.bsel button').forEach(function(b){b.addEventListener('click',function(){nBadge=b.dataset.b;document.querySelectorAll('.bsel button').forEach(function(x){x.classList.toggle('on',x===b)})})});
+  $('n-file').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    shrink(f,1200).then(function(b){nBlob=b;var p=$('n-prev');p.src=URL.createObjectURL(b);p.hidden=false;$('n-ph').hidden=true}).catch(function(e){toast(e.message)});
+  });
+  $('nSend').addEventListener('click',function(){
+    var b=this,body=$('n-body').value.trim();
+    if(!me.admin)return;if(!body&&!nBlob)return toast('Ajoutez un texte ou une image.');
+    load(b,true);
+    token().then(function(t){
+      var path=null,up=Promise.resolve();
+      if(nBlob){path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+        up=fetch(S.SUPABASE_URL+'/storage/v1/object/news/'+path,{method:'POST',headers:{apikey:S.SUPABASE_KEY,Authorization:'Bearer '+t,'Content-Type':'image/jpeg'},body:nBlob}).then(function(r){if(!r.ok)throw new Error('Envoi de l’image impossible.')})}
+      return up.then(function(){return sb('/rest/v1/news',{m:'POST',tok:t,b:{body:body||null,image_path:path,badge:nBadge}})});
+    }).then(function(){
+      $('n-body').value='';nBlob=null;$('n-file').value='';$('n-prev').hidden=true;$('n-ph').hidden=false;toast('Actualité publiée.');loadNews();
+    }).catch(function(e){toast(e.message)}).then(function(){load(b,false,'Publier')});
+  });
+  $('openTuto').addEventListener('click',function(){show('tuto','fwd')});
+  $('backTuto').addEventListener('click',function(){show('dashboard','back')});
+  document.addEventListener('click',function(ev){
+    var l=ev.target.closest&&ev.target.closest('.tlink');if(!l)return;
+    var terms=l.dataset.doc==='terms',L=terms?DOCS.t:DOCS.p;
+    sheet(terms?'Conditions d’utilisation':'Politique de confidentialité',function(b){
+      var w=el('div','tdoc');L.forEach(function(x,i){w.append(el('h3','',(i+1)+'. '+x[0]),el('p','',x[1]))});b.appendChild(w);
+      var ok=el('button','btn green','J’accepte');ok.type='button';
+      ok.addEventListener('click',function(){var c=$('terms');c.checked=true;c.dispatchEvent(new Event('change'));$('sheet').hidden=true});b.appendChild(ok);
+    },'Fermer');
+  });
+
   /* ---------- Starky-Sports abonnement ---------- */
-  var curBal=0,sub=null;
+  var curBal=0,sub=null,subQ=[];
   var PD={daily:{n:'Journalier',d:'Pronostics et pronostics premium. Sans surebets.'},weekly:{n:'Hebdomadaire',d:'Journalier + surebets.'},monthly:{n:'Mensuel',d:'Hebdomadaire + combinés premium.'},yearly:{n:'Annuel',d:'Comme le mensuel, au meilleur prix.'}};
   var DEF=[{code:'daily',price:750,days:1},{code:'weekly',price:2000,days:7},{code:'monthly',price:6000,days:30},{code:'yearly',price:50000,days:365}];
   function subOn(){return !!me.admin||(!!sub&&new Date(sub.ends_at)>new Date())}
@@ -845,20 +963,21 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
     var on=subOn();
     $('sportState').textContent=on?'★ Premium':'S’abonner';
     $('sportState').className='service-state'+(on?' premium':'');
-    $('sportSub').textContent=me.admin?'Accès administrateur · illimité':on?(PD[sub.plan]||{n:sub.plan}).n+' · expire le '+dt(sub.ends_at):'Pronostics, surebets et combinés premium.';
+    $('sportSub').textContent=me.admin?'Accès administrateur · illimité':on?(PD[sub.plan]||{n:sub.plan}).n+(sub.source==='gift'?' (cadeau)':'')+' · expire le '+dt(sub.ends_at)+(subQ.length?' · puis '+(PD[subQ[0].plan]||{n:subQ[0].plan}).n:''):'Pronostics, surebets et combinés premium.';
     
   }
   function loadSub(){
-    return token().then(function(t){return sb('/rest/v1/subscriptions?select=plan,ends_at&limit=1',{tok:t})})
-      .then(function(r){sub=Array.isArray(r)&&r[0]||null;renderSub()}).catch(function(){});
+    return token().then(function(t){return sb('/rest/v1/sub_periods?select=plan,starts_at,ends_at,source&ends_at=gt.'+encodeURIComponent(new Date().toISOString())+'&order=starts_at.asc',{tok:t})})
+      .then(function(r){var L=Array.isArray(r)?r:[],n=Date.now();sub=L.filter(function(x){return new Date(x.starts_at)<=n})[0]||null;subQ=L.filter(function(x){return new Date(x.starts_at)>n});renderSub()}).catch(function(){});
   }
   function openSports(){
     if(me.admin){toast('Administrateur : accès à Starky-Sports sans abonnement.');return}
     token().then(function(t){return sb('/rest/v1/plans?select=code,price,days&order=price.asc',{tok:t})}).catch(function(){return[]}).then(function(r){
       var L=Array.isArray(r)&&r.length?r:DEF,pick=L[0].code;
       sheet('Starky-Sports · Abonnement',function(b){
-        var p=el('p','note',subOn()?'Premium actif jusqu’au '+dt(sub.ends_at)+'. Un nouvel achat prolonge votre abonnement.':'Un seul compte : l’abonnement est activé automatiquement dans Starky-Sports.');
-        p.style.margin='0 0 12px';b.appendChild(p);
+        var endAll=subQ.length?subQ[subQ.length-1].ends_at:(sub?sub.ends_at:null),pn=function(x){return(PD[x.plan]||{n:x.plan}).n};
+        var p=el('p','note',sub?'Vous avez déjà un abonnement actif : '+pn(sub)+(sub.source==='gift'?' (cadeau de bienvenue)':'')+' jusqu’au '+dt(sub.ends_at)+(subQ.length?', puis '+subQ.map(pn).join(', '):'')+'. Vous pouvez quand même acheter : le nouvel abonnement démarrera à la fin du précédent, le '+dt(endAll)+'.':'Un seul compte : l’abonnement est activé automatiquement dans Starky-Sports.');
+        p.style.margin='0 0 12px';if(sub){p.style.padding='10px 12px';p.style.borderRadius='12px';p.style.background='var(--soft)';p.style.color='var(--ink)'}b.appendChild(p);
         L.forEach(function(x){
           var d=PD[x.code]||{n:x.code,d:''},bt=el('button','plan'+(x.code===pick?' on':'')),w=el('span');
           bt.type='button';w.append(el('b','',d.n),el('small','',d.d));bt.append(w,el('span','pp',fmt(x.price)));
@@ -872,7 +991,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
           if(curBal<pl.price){er.textContent='Solde insuffisant. Déposez d’abord de l’argent dans Portefeuille.';return}
           er.textContent='';load(ok,true);
           token().then(function(t){return sb('/rest/v1/rpc/subscribe',{m:'POST',tok:t,b:{p_plan:pick}})})
-            .then(function(){$('sheet').hidden=true;toast('Abonnement Premium activé !');loadTx(true)})
+            .then(function(st){$('sheet').hidden=true;toast(st&&new Date(st)>new Date(Date.now()+60000)?'Abonnement acheté : il démarrera le '+dt(st)+'.':'Abonnement Premium activé !');loadTx(true);loadNotifs()})
             .catch(function(e){er.textContent=/insufficient/.test(e.message)?'Solde insuffisant.':/downgrade/.test(e.message)?'Une formule supérieure est déjà active.':e.message;load(ok,false,'Payer l’abonnement')});
         });
       },'Annuler');
@@ -886,7 +1005,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
     rt=setInterval(function(){
       if(!sess||document.hidden)return;tk++;
       if(!$('v-wallet').hidden)loadTx(true);
-      if(tk%3===0){loadNotifs();if(me.admin&&!$('msgs').hidden)loadAdminMsgs()}
+      if(tk%6===0&&!$('v-home').hidden)loadNews();if(tk%3===0){loadNotifs();if(me.admin&&!$('msgs').hidden)loadAdminMsgs()}
     },10000);
   }
   $('bRef').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Actualisation…';loadTx().then(function(){b.disabled=false;b.textContent='Actualiser'})});
@@ -895,8 +1014,8 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
   var notifs=[],seen=[];try{seen=JSON.parse(localStorage.getItem('starky_seen')||'[]')}catch(e){}
   function live(n){return !n.expires_at||new Date(n.expires_at)>new Date()}
   function loadNotifs(){
-    return token().then(function(t){return sb('/rest/v1/notifications?select=id,title,body,created_at,expires_at&order=created_at.desc&limit=50',{tok:t})})
-      .then(function(r){notifs=(Array.isArray(r)?r:[]).filter(live);renderNotifs()}).catch(function(){});
+    return token().then(function(t){return Promise.all([sb('/rest/v1/notifications?select=id,title,body,created_at,expires_at&order=created_at.desc&limit=50',{tok:t}),sb('/rest/v1/user_notifs?select=id,title,body,created_at&order=created_at.desc&limit=50',{tok:t}).catch(function(){return[]})])})
+      .then(function(a){var b=(Array.isArray(a[0])?a[0]:[]).filter(live),p=Array.isArray(a[1])?a[1]:[];notifs=b.concat(p).sort(function(x,y){return new Date(y.created_at)-new Date(x.created_at)});renderNotifs()}).catch(function(){});
   }
   function renderNotifs(){
     var ul=$('nlist'),un=0;ul.textContent='';
@@ -915,7 +1034,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
   function checkAdmin(){
     return token().then(function(t){return sb('/rest/v1/admins?select=user_id',{tok:t})}).then(function(r){
       me.admin=Array.isArray(r)&&r.length>0;renderSub();
-      $('openMsgs').hidden=!me.admin;
+      $('openMsgs').hidden=!me.admin;$('openNews').hidden=!me.admin;
       $('bRet').hidden=!me.admin;
       $('walletActs').classList.toggle('one',!me.admin);
     }).catch(function(){
@@ -953,14 +1072,14 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
   /* ---------- suppression compte avec confirmation ---------- */
   $('pDel').addEventListener('click',function(){
     sheet('Supprimer mon compte',function(b){
-      b.innerHTML='<p class="note" style="margin:0 0 12px">Cette action est <b>définitive</b> : votre compte et votre accès à tous les produits Starky-AI seront supprimés. <b>L’historique est gardé pour la traçabilité.</b> Votre solde doit être à 0.</p>'
+      b.innerHTML='<p class="note" style="margin:0 0 12px">Cette action est <b>définitive</b> : votre compte et votre accès à tous les produits Starky-AI seront supprimés. <b>L’historique est gardé pour la traçabilité.</b> Votre solde doit être à 0.</p><p class="note" style="margin:0 0 12px"><b>Le cadeau de bienvenue Starky Sports n’est offert qu’une seule fois par personne.</b> Si vous supprimez votre compte puis en recréez un, vous pourrez vous réinscrire, mais sans le cadeau.</p>'
         +'<div class="field"><div class="fi"><label for="dconf">Tapez SUPPRIMER pour confirmer</label><input id="dconf" type="text" autocomplete="off" autocapitalize="characters"></div></div><p class="msg" id="derr"></p>'
         +'<button class="btn danger" id="dok" disabled>Supprimer définitivement</button>';
       $('dconf').addEventListener('input',function(){$('dok').disabled=this.value.trim().toUpperCase()!=='SUPPRIMER'});
       $('dok').addEventListener('click',function(){
         var btn=this;load(btn,true);
         token().then(function(t){return sb('/rest/v1/rpc/delete_my_account',{m:'POST',tok:t,b:{}})}).then(function(){
-          gen++;save(null);me={};tx=[];sub=null;notifs=[];render();renderNotifs();clearInterval(wt);clearInterval(rt);renderSub();$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
+          gen++;save(null);me={};tx=[];sub=null;notifs=[];render();renderNotifs();clearInterval(wt);clearInterval(rt);renderSub();$('openNews').hidden=true;$('openMsgs').hidden=true;$('bRet').hidden=true;$('walletActs').classList.add('one');$('sheet').hidden=true;
           ['lemail','lpw','pw','pw2','p-pw','name','email','phone'].forEach(function(i){$(i).value=''});refresh();lrefresh();show('home','back');toast('Votre compte a été supprimé.');
         }).catch(function(e){
           $('derr').textContent=/balance_not_zero/.test(e.message)?'Votre solde n’est pas nul : retirez-le avant de supprimer votre compte.':e.message;
