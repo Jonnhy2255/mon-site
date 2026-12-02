@@ -957,7 +957,7 @@ button.service-card{width:100%;text-align:left;font-family:inherit;color:inherit
   /* ---------- Starky-Sports abonnement ---------- */
   var curBal=0,sub=null,subQ=[];
   var PD={daily:{n:'Journalier',d:'Pronostics et pronostics premium. Sans surebets.'},weekly:{n:'Hebdomadaire',d:'Journalier + surebets.'},monthly:{n:'Mensuel',d:'Hebdomadaire + combinés premium.'},yearly:{n:'Annuel',d:'Comme le mensuel, au meilleur prix.'}};
-  var DEF=[{code:'daily',price:750,days:1},{code:'weekly',price:2000,days:7},{code:'monthly',price:6000,days:30},{code:'yearly',price:50000,days:365}];
+  var DEF=[{code:'daily',price:500,days:1},{code:'weekly',price:3000,days:7},{code:'monthly',price:10000,days:30},{code:'yearly',price:100000,days:365}];
   function subOn(){return !!me.admin||(!!sub&&new Date(sub.ends_at)>new Date())}
   function renderSub(){
     var on=subOn();
